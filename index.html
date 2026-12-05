@@ -286,11 +286,11 @@
             <div class="space-y-4">
                 <div class="glass-panel rounded-2xl overflow-hidden">
                     <button type="button" class="faq-toggle-btn w-full px-6 py-5 text-right flex items-center justify-between font-extrabold text-[#111111] hover:text-[#8B0000] transition cursor-pointer">
-                        <span>1. كيف يمكنني نشر فيلم كرتون جديد على موقع كرتونيا؟</span>
+                        <span>1. كيف يمكنني نشر فيلم كرتون مع رابط الفيديو؟</span>
                         <i class="fa-solid fa-chevron-down text-[#8B0000]"></i>
                     </button>
                     <div class="faq-answer px-6 pb-5 text-sm text-gray-700 leading-relaxed border-t border-gray-100 pt-3">
-                        اضغط على زر <strong>"+ نشر فيلم"</strong> وأدخل عنوان الفيلم والتصنيف والوصف ثم اضغط على "نشر الفيلم الآن".
+                        اضغط على زر <strong>"+ نشر فيلم"</strong>، وأدخل العنوان والبوستر ورابط الفيديو (مثل رابط YouTube أو رابط فيديو مباشر)، ثم اضغط على "نشر الفيلم الآن".
                     </div>
                 </div>
             </div>
@@ -401,6 +401,12 @@
                 </div>
 
                 <div>
+                    <label class="block text-sm font-bold text-[#111111] mb-1.5">رابط الفيديو (YouTube أو رابط فيديو مباشر)</label>
+                    <input type="url" id="movieVideo" placeholder="https://www.youtube.com/watch?v=... أو رابط .mp4"
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm" dir="ltr">
+                </div>
+
+                <div>
                     <label class="block text-sm font-bold text-[#111111] mb-1.5">رابط صورة البوستر (أو اختر بوستر جاهز)</label>
                     <input type="url" id="moviePoster" placeholder="https://example.com/poster.jpg"
                         class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm" dir="ltr">
@@ -436,6 +442,28 @@
         </div>
     </div>
 
+    <!-- نافذة مشاهدة الفيلم -->
+    <div id="watchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 overflow-y-auto">
+        <div class="glass-panel bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 bg-gray-50 border-b border-gray-200">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-8 h-8 rounded-lg bg-[#8B0000] text-white flex items-center justify-center">
+                        <i class="fa-solid fa-play"></i>
+                    </span>
+                    <h3 id="watchModalTitle" class="text-lg sm:text-xl font-black text-[#111111]">مشاهدة الفيلم</h3>
+                </div>
+                <button type="button" id="closeWatchModalBtn" class="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 text-[#111111] flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <div id="videoPlayerContainer" class="w-full aspect-video rounded-2xl overflow-hidden bg-black flex items-center justify-center text-white"></div>
+                <p id="watchModalDesc" class="text-sm text-gray-700 leading-relaxed"></p>
+            </div>
+        </div>
+    </div>
+
     <!-- إشعار منبثق -->
     <div id="toastNotification" class="fixed bottom-6 left-6 z-50 hidden items-center gap-3 bg-[#111111] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-[#8B0000]">
         <i class="fa-solid fa-circle-check text-[#8B0000] text-lg"></i>
@@ -444,7 +472,7 @@
 
     <script>
         (function () {
-            const STORAGE_KEY = 'cartoonia_movies_v1';
+            const STORAGE_KEY = 'cartoonia_movies_v2';
             const FALLBACK_IMG = 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=85';
 
             const defaultMovies = [
@@ -456,6 +484,7 @@
                     year: 2024,
                     rating: 9.4,
                     featured: true,
+                    videoUrl: "https://www.youtube.com/watch?v=4lboe70f6m8",
                     poster: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=800&q=85",
                     backdrop: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=85",
                     description: "في قلب السافانا الأفريقية، ينطلق الشبل الشجاع في مغامرة ملحمية لاستعادة مملكته المفقودة."
@@ -468,6 +497,7 @@
                     year: 2025,
                     rating: 9.1,
                     featured: true,
+                    videoUrl: "",
                     poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=85",
                     backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85",
                     description: "تكتشف فتاة صغيرة ممراً سرياً يقودها إلى مدينة معلقة فوق السحاب يسكنها حراس الرياح."
@@ -480,6 +510,7 @@
                     year: 2024,
                     rating: 8.7,
                     featured: true,
+                    videoUrl: "",
                     poster: FALLBACK_IMG,
                     backdrop: FALLBACK_IMG,
                     description: "مجموعة من الأصدقاء المشاغبين يخوضون مواقف كوميدية بين الكواكب."
@@ -520,6 +551,63 @@
                     toast.classList.add('hidden');
                     toast.classList.remove('flex');
                 }, 3000);
+            }
+
+            function getYoutubeEmbedUrl(url) {
+                if (!url) return null;
+                try {
+                    const parsed = new URL(url);
+                    if (parsed.hostname.includes('youtu.be')) {
+                        const id = parsed.pathname.replace('/', '').trim();
+                        return id ? 'https://www.youtube.com/embed/' + id : null;
+                    }
+                    if (parsed.hostname.includes('youtube.com')) {
+                        const v = parsed.searchParams.get('v');
+                        if (v) return 'https://www.youtube.com/embed/' + v;
+                        if (parsed.pathname.includes('/embed/')) return url;
+                    }
+                } catch (e) {}
+                return null;
+            }
+
+            function openWatchModal(movie) {
+                const modal = document.getElementById('watchModal');
+                const titleEl = document.getElementById('watchModalTitle');
+                const descEl = document.getElementById('watchModalDesc');
+                const playerBox = document.getElementById('videoPlayerContainer');
+                if (!modal || !playerBox) return;
+
+                if (titleEl) titleEl.textContent = movie.title;
+                if (descEl) descEl.textContent = movie.description || '';
+
+                const url = (movie.videoUrl || '').trim();
+                const ytEmbed = getYoutubeEmbedUrl(url);
+
+                if (ytEmbed) {
+                    playerBox.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                } else if (url) {
+                    playerBox.innerHTML = `<video src="${url}" controls autoplay class="w-full h-full object-contain bg-black"></video>`;
+                } else {
+                    playerBox.innerHTML = `
+                        <div class="text-center p-6 space-y-2">
+                            <i class="fa-solid fa-film text-4xl text-[#8B0000]"></i>
+                            <p class="font-bold text-sm">لم يتم إضافة رابط فيديو لهذا الفيلم بعد</p>
+                            <p class="text-xs text-gray-300">يمكنك إضافة رابط YouTube أو فيديو مباشر عند نشر فيلم جديد</p>
+                        </div>
+                    `;
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeWatchModal() {
+                const modal = document.getElementById('watchModal');
+                const playerBox = document.getElementById('videoPlayerContainer');
+                if (playerBox) playerBox.innerHTML = '';
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
             }
 
             function openPublishModal() {
@@ -581,10 +669,21 @@
                                 </div>
                                 <h3 class="text-2xl sm:text-4xl font-black">${m.title}</h3>
                                 <p class="text-xs sm:text-sm text-gray-200 line-clamp-2">${m.description}</p>
+                                <button type="button" data-watch-id="${m.id}" class="watch-trigger mt-2 inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#660000] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer">
+                                    <i class="fa-solid fa-play"></i> مشاهدة الآن
+                                </button>
                             </div>
                         </div>
                     </div>
                 `).join('');
+
+                container.querySelectorAll('.watch-trigger').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = Number(btn.getAttribute('data-watch-id'));
+                        const found = movies.find(item => item.id === id);
+                        if (found) openWatchModal(found);
+                    });
+                });
 
                 if (indicators) {
                     indicators.innerHTML = slides.map((_, idx) => `
@@ -646,15 +745,27 @@
                             <span class="absolute top-2.5 right-2.5 bg-[#8B0000] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">${m.language}</span>
                             <span class="absolute top-2.5 left-2.5 bg-black/75 text-amber-400 text-xs font-bold px-2 py-0.5 rounded-lg"><i class="fa-solid fa-star ml-1"></i>${m.rating}</span>
                         </div>
-                        <div class="p-3.5 flex-1 flex flex-col justify-between">
+                        <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
                             <div>
                                 <span class="text-[11px] font-bold text-[#8B0000]">${m.category} • ${m.year}</span>
                                 <h3 class="font-extrabold text-sm text-[#111111] mt-0.5 line-clamp-1">${m.title}</h3>
+                                <p class="text-xs text-gray-500 mt-1 line-clamp-2">${m.description}</p>
                             </div>
-                            <p class="text-xs text-gray-500 mt-1.5 line-clamp-2">${m.description}</p>
+                            <button type="button" data-watch-id="${m.id}" class="watch-trigger w-full bg-[#8B0000] hover:bg-[#660000] text-white text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                <i class="fa-solid fa-play"></i>
+                                <span>مشاهدة الفيلم</span>
+                            </button>
                         </div>
                     </article>
                 `).join('');
+
+                grid.querySelectorAll('.watch-trigger').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const id = Number(btn.getAttribute('data-watch-id'));
+                        const found = movies.find(item => item.id === id);
+                        if (found) openWatchModal(found);
+                    });
+                });
             }
 
             function renderAll() {
@@ -673,6 +784,7 @@
 
                 document.getElementById('closePublishModalBtn')?.addEventListener('click', closePublishModal);
                 document.getElementById('cancelPublishBtn')?.addEventListener('click', closePublishModal);
+                document.getElementById('closeWatchModalBtn')?.addEventListener('click', closeWatchModal);
                 document.getElementById('openSidebarBtn')?.addEventListener('click', () => toggleSidebar(false));
                 document.getElementById('closeSidebarBtn')?.addEventListener('click', () => toggleSidebar(true));
                 document.getElementById('sidebarBackdrop')?.addEventListener('click', () => toggleSidebar(true));
@@ -723,68 +835,4 @@
                     renderMoviesGrid();
                 });
 
-                document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
-                    activeCategory = 'الكل';
-                    activeNavFilter = 'all';
-                    searchQuery = '';
-                    const s = document.getElementById('searchInput');
-                    if (s) s.value = '';
-                    renderMoviesGrid();
-                });
-
-                document.querySelectorAll('.preset-poster-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const inp = document.getElementById('moviePoster');
-                        if (inp) inp.value = btn.getAttribute('data-preset') || '';
-                    });
-                });
-
-                document.getElementById('publishForm')?.addEventListener('submit', function (e) {
-                    e.preventDefault();
-                    const title = (document.getElementById('movieTitle')?.value || '').trim();
-                    if (!title) return;
-                    const category = document.getElementById('movieCategory')?.value || 'مغامرات';
-                    const year = parseInt(document.getElementById('movieYear')?.value || '2025', 10);
-                    const rating = parseFloat(document.getElementById('movieRating')?.value || '8.8');
-                    const language = document.getElementById('movieLanguage')?.value || 'مدبلج';
-                    const posterVal = (document.getElementById('moviePoster')?.value || '').trim();
-                    const description = (document.getElementById('movieDescription')?.value || '').trim();
-                    const featured = !!document.getElementById('movieFeatured')?.checked;
-                    const poster = posterVal || FALLBACK_IMG;
-
-                    movies.unshift({
-                        id: Date.now(),
-                        title, category, year, rating, language, featured,
-                        poster, backdrop: poster, description
-                    });
-
-                    saveMovies();
-                    renderAll();
-                    e.target.reset();
-                    closePublishModal();
-                    showToast('تم نشر فيلم "' + title + '" بنجاح!');
-                });
-
-                document.getElementById('restoreMoviesBtn')?.addEventListener('click', () => {
-                    movies = [...defaultMovies];
-                    saveMovies();
-                    renderAll();
-                    showToast('تمت استعادة قائمة الأفلام الافتراضية');
-                });
-
-                document.querySelectorAll('.faq-toggle-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        btn.nextElementSibling?.classList.toggle('hidden');
-                    });
-                });
-
-                document.getElementById('contactForm')?.addEventListener('submit', (e) => {
-                    e.preventDefault();
-                    e.target.reset();
-                    showToast('تم إرسال رسالتك بنجاح!');
-                });
-            });
-        })();
-    </script>
-</body>
-</html>
+                d
