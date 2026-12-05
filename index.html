@@ -5,18 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>كرتونيا | عالم أفلام الكرتون والأنيميشن</title>
 
-    <!-- خط Cairo العربي الأنيق -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-
-    <!-- مكتبة FontAwesome للأيقونات -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-
-    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- إعدادات Tailwind المخصصة للألوان والخطوط -->
     <script>
         tailwind.config = {
             theme: {
@@ -48,15 +42,15 @@
         }
 
         .glass-panel {
-            background: rgba(255, 255, 255, 0.72);
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(139, 0, 0, 0.12);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+            border: 1px solid rgba(139, 0, 0, 0.14);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
         }
 
         .glass-header {
-            background: rgba(255, 255, 255, 0.75);
+            background: rgba(255, 255, 255, 0.88);
             backdrop-filter: blur(16px);
             -webkit-backdrop-filter: blur(16px);
             border-bottom: 1px solid rgba(139, 0, 0, 0.12);
@@ -64,14 +58,14 @@
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.82);
+            background: rgba(255, 255, 255, 0.92);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(229, 231, 235, 0.85);
+            border: 1px solid rgba(229, 231, 235, 0.9);
         }
 
         .hero-slide {
-            transition: opacity 0.7s ease-in-out, transform 0.7s ease-in-out;
+            transition: opacity 0.6s ease-in-out;
         }
 
         .no-scrollbar::-webkit-scrollbar {
@@ -87,18 +81,18 @@
 
     <!-- خلفية زخرفية خفيفة -->
     <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#8B0000]/[0.04] blur-3xl"></div>
-        <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-gray-200/40 blur-3xl"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#8B0000]/[0.05] blur-3xl"></div>
+        <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-gray-200/50 blur-3xl"></div>
     </div>
 
-    <!-- خلفية معتمة للوحة الجانبية على الهواتف -->
-    <div id="sidebarBackdrop" onclick="toggleSidebar()" class="fixed inset-0 bg-black/35 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+    <!-- خلفية اللوحة الجانبية على الهواتف -->
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
 
-    <!-- اللوحة الجانبية الزجاجية -->
+    <!-- اللوحة الجانبية -->
     <aside id="mainSidebar" class="fixed top-0 right-0 bottom-0 w-72 z-50 glass-panel border-l border-[#8B0000]/15 transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto">
         <div>
             <div class="h-20 px-6 flex items-center justify-between border-b border-[#8B0000]/10">
-                <div class="flex items-center gap-3 cursor-pointer" onclick="switchView('home'); resetFilters();">
+                <div id="brandHomeBtn" class="flex items-center gap-3 cursor-pointer">
                     <div class="w-10 h-10 rounded-xl bg-[#8B0000] flex items-center justify-center text-white shadow-md">
                         <i class="fa-solid fa-film text-lg"></i>
                     </div>
@@ -107,13 +101,13 @@
                         <span class="text-[10px] font-bold text-gray-500">عالم الأنيميشن العربي</span>
                     </div>
                 </div>
-                <button onclick="toggleSidebar()" class="lg:hidden w-9 h-9 rounded-xl bg-white/80 hover:bg-gray-100 text-[#111111] flex items-center justify-center border border-gray-200">
+                <button type="button" id="closeSidebarBtn" class="lg:hidden w-9 h-9 rounded-xl bg-white hover:bg-gray-100 text-[#111111] flex items-center justify-center border border-gray-200">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
             <div class="p-4">
-                <button onclick="openPublishModal()" class="w-full bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 active:scale-95">
+                <button type="button" data-open-publish class="w-full bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <span>نشر فيلم جديد</span>
                 </button>
@@ -122,15 +116,15 @@
             <div class="px-4 py-2">
                 <p class="px-3 text-[11px] font-extrabold text-gray-400 uppercase tracking-wider mb-2">القائمة الرئيسية</p>
                 <nav class="space-y-1.5 font-bold text-sm">
-                    <button id="side-nav-home" onclick="switchView('home')" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#8B0000] text-white shadow-sm transition">
+                    <button type="button" data-view="home" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#8B0000] text-white shadow-sm transition cursor-pointer">
                         <i class="fa-solid fa-house w-5 text-center"></i>
                         <span>الصفحة الرئيسية</span>
                     </button>
-                    <button id="side-nav-help" onclick="switchView('help')" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#111111] hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition">
+                    <button type="button" data-view="help" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#111111] hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">
                         <i class="fa-solid fa-circle-question w-5 text-center"></i>
                         <span>المساعدة والأسئلة</span>
                     </button>
-                    <button id="side-nav-contact" onclick="switchView('contact')" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#111111] hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition">
+                    <button type="button" data-view="contact" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#111111] hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">
                         <i class="fa-solid fa-envelope-open-text w-5 text-center"></i>
                         <span>الاتصال بنا</span>
                     </button>
@@ -140,19 +134,19 @@
             <div class="px-4 py-3 mt-2 border-t border-[#8B0000]/10">
                 <p class="px-3 text-[11px] font-extrabold text-gray-400 uppercase tracking-wider mb-2">تصفح سريع</p>
                 <nav class="space-y-1 font-bold text-xs text-[#111111]">
-                    <button onclick="switchView('home'); filterByNav('مدبلج', null);" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/80 hover:text-[#8B0000] transition">
+                    <button type="button" data-nav="مدبلج" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
                         <span class="flex items-center gap-2.5"><i class="fa-solid fa-microphone-lines text-[#8B0000] w-4"></i> أفلام مدبلجة</span>
                         <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
                     </button>
-                    <button onclick="switchView('home'); filterByNav('مترجم', null);" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/80 hover:text-[#8B0000] transition">
+                    <button type="button" data-nav="مترجم" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
                         <span class="flex items-center gap-2.5"><i class="fa-solid fa-closed-captioning text-[#8B0000] w-4"></i> أفلام مترجمة</span>
                         <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
                     </button>
-                    <button onclick="switchView('home'); filterByNav('مسلسلات', null);" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/80 hover:text-[#8B0000] transition">
+                    <button type="button" data-nav="مسلسلات" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
                         <span class="flex items-center gap-2.5"><i class="fa-solid fa-tv text-[#8B0000] w-4"></i> مسلسلات كرتون</span>
                         <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
                     </button>
-                    <button onclick="switchView('home'); filterByNav('top', null);" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white/80 hover:text-[#8B0000] transition">
+                    <button type="button" data-nav="top" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
                         <span class="flex items-center gap-2.5"><i class="fa-solid fa-fire text-[#8B0000] w-4"></i> الأكثر مشاهدة</span>
                         <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
                     </button>
@@ -160,48 +154,48 @@
             </div>
         </div>
 
-        <div class="p-4 m-4 rounded-2xl bg-white/60 border border-[#8B0000]/10 text-center">
+        <div class="p-4 m-4 rounded-2xl bg-white/80 border border-[#8B0000]/10 text-center">
             <p class="text-xs font-extrabold text-[#8B0000]">منصة كرتونيا</p>
             <p class="text-[11px] text-gray-600 mt-0.5">مشاهدة ونشر أفلام الأنيميشن مجاناً</p>
         </div>
     </aside>
 
-    <!-- حاوية المحتوى الرئيسي -->
+    <!-- المحتوى الرئيسي -->
     <div class="lg:pr-72 min-h-screen flex flex-col relative z-10">
 
-        <!-- شريط التنقل العلوي الزجاجي -->
+        <!-- شريط التنقل العلوي -->
         <header class="sticky top-0 z-30 glass-header">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div class="flex items-center justify-between h-20 gap-3">
                     <div class="flex items-center gap-3">
-                        <button onclick="toggleSidebar()" aria-label="فتح القائمة"
-                            class="lg:hidden w-11 h-11 rounded-xl bg-white/80 hover:bg-white border border-gray-200 text-[#111111] hover:text-[#8B0000] flex items-center justify-center shadow-xs transition">
+                        <button type="button" id="openSidebarBtn" aria-label="فتح القائمة"
+                            class="lg:hidden w-11 h-11 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-[#111111] hover:text-[#8B0000] flex items-center justify-center shadow-xs transition cursor-pointer">
                             <i class="fa-solid fa-bars-staggered text-lg"></i>
                         </button>
 
-                        <div class="flex lg:hidden items-center gap-2 cursor-pointer" onclick="switchView('home'); resetFilters();">
+                        <div id="mobileBrandHomeBtn" class="flex lg:hidden items-center gap-2 cursor-pointer">
                             <span class="text-2xl font-black text-[#8B0000]">كرتونيا</span>
                         </div>
                     </div>
 
-                    <nav class="hidden md:flex items-center gap-2 bg-white/60 backdrop-blur-md px-3 py-1.5 rounded-2xl border border-[#8B0000]/10 font-bold text-sm text-[#111111]">
-                        <button onclick="switchView('home'); filterByNav('all', this)" class="nav-link px-3.5 py-1.5 rounded-xl bg-[#8B0000] text-white transition">الرئيسية</button>
-                        <button onclick="switchView('home'); filterByNav('مدبلج', this)" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition">مدبلجة</button>
-                        <button onclick="switchView('home'); filterByNav('مترجم', this)" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition">مترجمة</button>
-                        <button onclick="switchView('help')" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition">المساعدة</button>
-                        <button onclick="switchView('contact')" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition">اتصل بنا</button>
+                    <nav class="hidden md:flex items-center gap-2 bg-white/80 px-3 py-1.5 rounded-2xl border border-[#8B0000]/10 font-bold text-sm text-[#111111]">
+                        <button type="button" data-view="home" data-nav="all" class="nav-link px-3.5 py-1.5 rounded-xl bg-[#8B0000] text-white transition cursor-pointer">الرئيسية</button>
+                        <button type="button" data-view="home" data-nav="مدبلج" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">مدبلجة</button>
+                        <button type="button" data-view="home" data-nav="مترجم" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">مترجمة</button>
+                        <button type="button" data-view="help" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">المساعدة</button>
+                        <button type="button" data-view="contact" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">اتصل بنا</button>
                     </nav>
 
                     <div class="flex items-center gap-2.5 flex-1 md:flex-initial justify-end max-w-md">
                         <div class="relative flex-1 sm:w-60">
-                            <input type="text" id="searchInput" oninput="switchView('home'); handleSearch(this.value)"
+                            <input type="text" id="searchInput"
                                 placeholder="ابحث عن فيلم كرتون..."
-                                class="w-full bg-white/75 backdrop-blur-md text-[#111111] placeholder-gray-500 text-sm rounded-xl py-2.5 pr-10 pl-4 border border-gray-200/90 focus:outline-none focus:border-[#8B0000] focus:bg-white transition shadow-2xs">
+                                class="w-full bg-white text-[#111111] placeholder-gray-500 text-sm rounded-xl py-2.5 pr-10 pl-4 border border-gray-200 focus:outline-none focus:border-[#8B0000] transition">
                             <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
                         </div>
 
-                        <button onclick="openPublishModal()"
-                            class="shrink-0 bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2 active:scale-95">
+                        <button type="button" data-open-publish
+                            class="shrink-0 bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 active:scale-95 cursor-pointer">
                             <i class="fa-solid fa-plus"></i>
                             <span class="hidden sm:inline">نشر فيلم</span>
                         </button>
@@ -226,12 +220,12 @@
                 <div id="heroSlider" class="relative w-full h-[350px] sm:h-[430px] md:h-[460px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 bg-gray-100 group">
                     <div id="heroSlidesContainer" class="w-full h-full relative"></div>
 
-                    <button onclick="prevSlide()" aria-label="السابق"
-                        class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-panel text-[#111111] hover:text-[#8B0000] flex items-center justify-center transition opacity-85 group-hover:opacity-100">
+                    <button type="button" id="prevSlideBtn" aria-label="السابق"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-panel text-[#111111] hover:text-[#8B0000] flex items-center justify-center transition cursor-pointer">
                         <i class="fa-solid fa-chevron-right text-lg"></i>
                     </button>
-                    <button onclick="nextSlide()" aria-label="التالي"
-                        class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-panel text-[#111111] hover:text-[#8B0000] flex items-center justify-center transition opacity-85 group-hover:opacity-100">
+                    <button type="button" id="nextSlideBtn" aria-label="التالي"
+                        class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-panel text-[#111111] hover:text-[#8B0000] flex items-center justify-center transition cursor-pointer">
                         <i class="fa-solid fa-chevron-left text-lg"></i>
                     </button>
 
@@ -247,17 +241,17 @@
                     </div>
 
                     <div class="flex items-center gap-2 overflow-x-auto no-scrollbar p-1.5 rounded-2xl glass-panel" id="categoryFilters">
-                        <button onclick="filterByCategory('الكل', this)" class="cat-btn active bg-[#8B0000] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition shrink-0">الكل</button>
-                        <button onclick="filterByCategory('مغامرات', this)" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0">مغامرات</button>
-                        <button onclick="filterByCategory('كوميديا', this)" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0">كوميديا</button>
-                        <button onclick="filterByCategory('خيال', this)" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0">خيال وفانتازيا</button>
-                        <button onclick="filterByCategory('عائلي', this)" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0">عائلي</button>
+                        <button type="button" data-category="الكل" class="cat-btn active bg-[#8B0000] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition shrink-0 cursor-pointer">الكل</button>
+                        <button type="button" data-category="مغامرات" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">مغامرات</button>
+                        <button type="button" data-category="كوميديا" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">كوميديا</button>
+                        <button type="button" data-category="خيال" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">خيال وفانتازيا</button>
+                        <button type="button" data-category="عائلي" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">عائلي</button>
                     </div>
                 </div>
 
                 <div class="flex items-center justify-between mb-6 text-sm text-gray-600 font-semibold">
                     <span id="moviesCountLabel">يتم عرض جميع الأفلام</span>
-                    <button onclick="openPublishModal()" class="text-[#8B0000] hover:underline font-bold flex items-center gap-1">
+                    <button type="button" data-open-publish class="text-[#8B0000] hover:underline font-bold flex items-center gap-1 cursor-pointer">
                         <i class="fa-solid fa-circle-plus"></i> أضف فيلماً للمكتبة
                     </button>
                 </div>
@@ -268,7 +262,7 @@
                     <i class="fa-solid fa-film text-5xl text-gray-300 mb-4"></i>
                     <h3 class="text-xl font-bold text-[#111111] mb-2">عذراً، لم نجد أفلاماً مطابقة لبحثك</h3>
                     <p class="text-gray-500 text-sm mb-5">جرب البحث بكلمة أخرى أو قم بنشر هذا الفيلم بنفسك الآن!</p>
-                    <button onclick="resetFilters()" class="bg-[#8B0000] text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-[#660000] transition">
+                    <button type="button" id="resetFiltersBtn" class="bg-[#8B0000] text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-[#660000] transition cursor-pointer">
                         عرض جميع الأفلام
                     </button>
                 </div>
@@ -291,132 +285,89 @@
 
             <div class="space-y-4">
                 <div class="glass-panel rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between font-extrabold text-[#111111] hover:text-[#8B0000] transition">
+                    <button type="button" class="faq-toggle-btn w-full px-6 py-5 text-right flex items-center justify-between font-extrabold text-[#111111] hover:text-[#8B0000] transition cursor-pointer">
                         <span>1. كيف يمكنني نشر فيلم كرتون جديد على موقع كرتونيا؟</span>
-                        <i class="fa-solid fa-chevron-down text-[#8B0000] transition-transform duration-300"></i>
+                        <i class="fa-solid fa-chevron-down text-[#8B0000]"></i>
                     </button>
                     <div class="faq-answer px-6 pb-5 text-sm text-gray-700 leading-relaxed border-t border-gray-100 pt-3">
-                        يمكنك نشر أي فيلم بسهولة تامة عبر الضغط على زر <strong>"+ نشر فيلم"</strong> الموجود في الشريط العلوي أو في اللوحة الجانبية. أدخل عنوان الفيلم، التصنيف، التقييم، ورابط صورة البوستر (أو اختر من الصور الجاهزة)، ثم اضغط على "نشر الفيلم الآن".
-                    </div>
-                </div>
-
-                <div class="glass-panel rounded-2xl overflow-hidden">
-                    <button onclick="toggleFaq(this)" class="w-full px-6 py-5 text-right flex items-center justify-between font-extrabold text-[#111111] hover:text-[#8B0000] transition">
-                        <span>2. هل تُحفظ الأفلام التي أقوم بنشرها عند إغلاق المتصفح؟</span>
-                        <i class="fa-solid fa-chevron-down text-[#8B0000] transition-transform duration-300"></i>
-                    </button>
-                    <div class="faq-answer hidden px-6 pb-5 text-sm text-gray-700 leading-relaxed border-t border-gray-100 pt-3">
-                        نعم، يقوم الموقع بحفظ جميع الأفلام التي تنشرها تلقائياً داخل ذاكرة التخزين المحلية في متصفحك (LocalStorage)، بحيث تبقى محفوظة في أي وقت تعود فيه للموقع.
+                        اضغط على زر <strong>"+ نشر فيلم"</strong> وأدخل عنوان الفيلم والتصنيف والوصف ثم اضغط على "نشر الفيلم الآن".
                     </div>
                 </div>
             </div>
 
             <div class="mt-8 text-center">
-                <button onclick="switchView('contact')" class="bg-[#8B0000] hover:bg-[#660000] text-white font-bold px-6 py-3 rounded-xl shadow-md transition">
-                    لم تجد إجابتك؟ تواصل معنا مباشرة
+                <button type="button" data-view="contact" class="bg-[#8B0000] hover:bg-[#660000] text-white font-bold px-6 py-3 rounded-xl shadow-md transition cursor-pointer">
+                    تواصل معنا مباشرة
                 </button>
             </div>
         </section>
 
         <!-- صفحة الاتصال بنا -->
         <section id="view-contact" class="page-view hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="grid grid-cols-1 lg:grid-cols-5 gap-6">
-                <div class="lg:col-span-2 glass-panel rounded-3xl p-6 sm:p-8 flex flex-col justify-between">
+            <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
+                <h1 class="text-2xl font-black text-[#8B0000] mb-4">الاتصال بنا</h1>
+                <form id="contactForm" class="space-y-4">
                     <div>
-                        <span class="inline-block bg-[#8B0000]/10 text-[#8B0000] text-xs font-extrabold px-3 py-1 rounded-full mb-3">نحن هنا لأجلك</span>
-                        <h1 class="text-2xl sm:text-3xl font-black text-[#8B0000] mb-3">الاتصال بنا</h1>
-                        <p class="text-sm text-[#111111]/80 leading-relaxed mb-6">
-                            هل لديك اقتراح لفيلم كرتون تود إضافته، أو واجهت مشكلة تقنية؟ يسعد فريق <strong>كرتونيا</strong> بتلقي رسائلكم.
-                        </p>
+                        <label class="block text-sm font-bold text-[#111111] mb-1.5">الاسم الكامل</label>
+                        <input type="text" id="contactName" required placeholder="أدخل اسمك"
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-300 text-[#111111] font-semibold">
                     </div>
-                </div>
-
-                <div class="lg:col-span-3 glass-panel rounded-3xl p-6 sm:p-8">
-                    <h2 class="text-xl font-black text-[#111111] mb-5">أرسل لنا رسالة مباشرة</h2>
-                    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-4">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm font-bold text-[#111111] mb-1.5">الاسم الكامل <span class="text-[#8B0000]">*</span></label>
-                                <input type="text" id="contactName" required placeholder="أدخل اسمك الكريم"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-white/85 border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold">
-                            </div>
-                            <div>
-                                <label class="block text-sm font-bold text-[#111111] mb-1.5">البريد الإلكتروني <span class="text-[#8B0000]">*</span></label>
-                                <input type="email" id="contactEmail" required placeholder="name@example.com" dir="ltr"
-                                    class="w-full px-4 py-2.5 rounded-xl bg-white/85 border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold">
-                            </div>
-                        </div>
-
-                        <div>
-                            <label class="block text-sm font-bold text-[#111111] mb-1.5">نص الرسالة <span class="text-[#8B0000]">*</span></label>
-                            <textarea id="contactMessage" rows="4" required placeholder="اكتب رسالتك هنا..."
-                                class="w-full px-4 py-2.5 rounded-xl bg-white/85 border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] text-sm"></textarea>
-                        </div>
-
-                        <button type="submit" class="w-full sm:w-auto bg-[#8B0000] hover:bg-[#660000] text-white font-bold px-8 py-3 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-paper-plane"></i> إرسال الرسالة الآن
-                        </button>
-                    </form>
-                </div>
+                    <div>
+                        <label class="block text-sm font-bold text-[#111111] mb-1.5">نص الرسالة</label>
+                        <textarea id="contactMessage" rows="4" required placeholder="اكتب رسالتك هنا..."
+                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-300 text-[#111111] text-sm"></textarea>
+                    </div>
+                    <button type="submit" class="bg-[#8B0000] hover:bg-[#660000] text-white font-bold px-8 py-3 rounded-xl shadow-md transition cursor-pointer">
+                        إرسال الرسالة
+                    </button>
+                </form>
             </div>
         </section>
 
         <!-- التذييل -->
         <footer class="glass-panel border-t border-gray-200 mt-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 rounded-xl bg-[#8B0000] flex items-center justify-center text-white">
-                            <i class="fa-solid fa-film"></i>
-                        </div>
-                        <div>
-                            <span class="text-xl font-black text-[#8B0000]">كرتونيا</span>
-                            <p class="text-xs text-gray-600">منصتك العربية الأولى لأفلام الكرتون والأنيميشن</p>
-                        </div>
-                    </div>
-
-                    <div class="flex flex-wrap justify-center gap-5 text-sm font-bold text-[#111111]">
-                        <button onclick="switchView('home')" class="hover:text-[#8B0000] transition">الرئيسية</button>
-                        <button onclick="switchView('help')" class="hover:text-[#8B0000] transition">المساعدة</button>
-                        <button onclick="switchView('contact')" class="hover:text-[#8B0000] transition">الاتصال بنا</button>
-                        <button onclick="openPublishModal()" class="hover:text-[#8B0000] transition">نشر فيلم جديد</button>
-                        <button onclick="restoreDefaultMovies()" class="hover:text-[#8B0000] transition text-gray-500">استعادة القائمة</button>
-                    </div>
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+                <div>
+                    <span class="text-xl font-black text-[#8B0000]">كرتونيا</span>
+                    <p class="text-xs text-gray-600">منصتك العربية لأفلام الكرتون والأنيميشن</p>
                 </div>
-                <div class="border-t border-gray-200/70 mt-6 pt-5 text-center text-xs text-gray-500 font-semibold">
-                    جميع الحقوق محفوظة لموقع <span class="text-[#8B0000] font-bold">كرتونيا (Cartoonia)</span> &copy; 2026
+                <div class="flex flex-wrap justify-center gap-4 text-sm font-bold text-[#111111]">
+                    <button type="button" data-view="home" class="hover:text-[#8B0000] cursor-pointer">الرئيسية</button>
+                    <button type="button" data-view="help" class="hover:text-[#8B0000] cursor-pointer">المساعدة</button>
+                    <button type="button" data-view="contact" class="hover:text-[#8B0000] cursor-pointer">الاتصال بنا</button>
+                    <button type="button" id="restoreMoviesBtn" class="hover:text-[#8B0000] text-gray-500 cursor-pointer">استعادة القائمة</button>
                 </div>
             </div>
         </footer>
     </div>
 
     <!-- نافذة نشر فيلم جديد -->
-    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="glass-panel bg-white/90 w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden my-8">
-            <div class="flex items-center justify-between px-6 py-4 bg-white/60 border-b border-gray-200/80">
+    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 overflow-y-auto">
+        <div class="glass-panel bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden my-8">
+            <div class="flex items-center justify-between px-6 py-4 bg-gray-50 border-b border-gray-200">
                 <div class="flex items-center gap-2.5">
                     <span class="w-8 h-8 rounded-lg bg-[#8B0000] text-white flex items-center justify-center">
                         <i class="fa-solid fa-cloud-arrow-up"></i>
                     </span>
                     <h3 class="text-xl font-black text-[#8B0000]">نشر فيلم كرتون جديد</h3>
                 </div>
-                <button onclick="closePublishModal()" class="w-9 h-9 rounded-full bg-gray-200/80 hover:bg-gray-300 text-[#111111] flex items-center justify-center transition">
+                <button type="button" id="closePublishModalBtn" class="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 text-[#111111] flex items-center justify-center transition cursor-pointer">
                     <i class="fa-solid fa-xmark"></i>
                 </button>
             </div>
 
-            <form id="publishForm" onsubmit="handlePublishSubmit(event)" class="p-6 space-y-4">
+            <form id="publishForm" class="p-6 space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-sm font-bold text-[#111111] mb-1.5">عنوان الفيلم <span class="text-[#8B0000]">*</span></label>
                         <input type="text" id="movieTitle" required placeholder="مثال: البحث عن نيمو"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold">
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold">
                     </div>
 
                     <div>
                         <label class="block text-sm font-bold text-[#111111] mb-1.5">التصنيف <span class="text-[#8B0000]">*</span></label>
                         <select id="movieCategory" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold bg-white">
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold bg-white">
                             <option value="مغامرات">مغامرات</option>
                             <option value="كوميديا">كوميديا</option>
                             <option value="خيال">خيال</option>
@@ -429,19 +380,19 @@
                     <div>
                         <label class="block text-sm font-bold text-[#111111] mb-1.5">سنة الإنتاج</label>
                         <input type="number" id="movieYear" value="2025" min="1950" max="2030" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold">
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold">
                     </div>
 
                     <div>
                         <label class="block text-sm font-bold text-[#111111] mb-1.5">التقييم (من 10)</label>
                         <input type="number" id="movieRating" value="8.8" step="0.1" min="1" max="10" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold">
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold">
                     </div>
 
                     <div>
                         <label class="block text-sm font-bold text-[#111111] mb-1.5">النسخة</label>
                         <select id="movieLanguage"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] font-semibold bg-white">
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold bg-white">
                             <option value="مدبلج">مدبلج للعربية</option>
                             <option value="مترجم">مترجم للعربية</option>
                             <option value="مسلسلات">مسلسل كرتون</option>
@@ -450,25 +401,22 @@
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-[#111111] mb-1.5">رابط صورة البوستر (أو اختر صورة جاهزة بالأسفل)</label>
+                    <label class="block text-sm font-bold text-[#111111] mb-1.5">رابط صورة البوستر (أو اختر بوستر جاهز)</label>
                     <input type="url" id="moviePoster" placeholder="https://example.com/poster.jpg"
-                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] text-sm" dir="ltr">
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm" dir="ltr">
 
-                    <div class="mt-2">
-                        <span class="text-xs font-bold text-gray-500 block mb-1.5">أو اختر بوستر جاهز بنقرة واحدة:</span>
-                        <div class="flex items-center gap-2 overflow-x-auto pb-1">
-                            <button type="button" onclick="selectPresetPoster('https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80')" class="shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition">مغامرة فضائية</button>
-                            <button type="button" onclick="selectPresetPoster('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80')" class="shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition">عالم السحر والخيال</button>
-                            <button type="button" onclick="selectPresetPoster('https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80')" class="shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition">أبطال الأنمي</button>
-                            <button type="button" onclick="selectPresetPoster('https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=80')" class="shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition">غابة الأسرار</button>
-                        </div>
+                    <div class="mt-2 flex items-center gap-2 overflow-x-auto pb-1">
+                        <button type="button" data-preset="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">مغامرة فضائية</button>
+                        <button type="button" data-preset="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">عالم السحر والخيال</button>
+                        <button type="button" data-preset="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">أبطال الأنمي</button>
+                        <button type="button" data-preset="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">غابة الأسرار</button>
                     </div>
                 </div>
 
                 <div>
                     <label class="block text-sm font-bold text-[#111111] mb-1.5">قصة الفيلم والوصف <span class="text-[#8B0000]">*</span></label>
                     <textarea id="movieDescription" rows="3" required placeholder="اكتب نبذة مشوقة عن أحداث الفيلم..."
-                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] focus:outline-none focus:border-[#8B0000] text-sm"></textarea>
+                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm"></textarea>
                 </div>
 
                 <div class="flex items-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
@@ -477,10 +425,10 @@
                 </div>
 
                 <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-200">
-                    <button type="button" onclick="closePublishModal()" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#111111] font-bold text-sm transition">
+                    <button type="button" id="cancelPublishBtn" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#111111] font-bold text-sm transition cursor-pointer">
                         إلغاء
                     </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm shadow-md transition flex items-center gap-2">
+                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
                         <i class="fa-solid fa-check"></i> نشر الفيلم الآن
                     </button>
                 </div>
@@ -488,295 +436,355 @@
         </div>
     </div>
 
-    <!-- نافذة مشاهدة وتفاصيل الفيلم -->
-    <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/65 backdrop-blur-sm p-4 overflow-y-auto">
-        <div class="glass-panel bg-white/95 w-full max-w-4xl rounded-3xl shadow-2xl overflow-hidden my-8">
-            <div class="flex items-center justify-between px-6 py-4 bg-white/70 border-b border-gray-200">
-                <div class="flex items-center gap-2">
-                    <span class="bg-[#8B0000] text-white text-xs font-bold px-2.5 py-1 rounded-md">1080p Full HD</span>
-                    <h3 id="modalMovieTitle" class="text-xl sm:text-2xl font-black text-[#8B0000]">عنوان الفيلم</h3>
-                </div>
-                <button onclick="closePlayerModal()" class="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 text-[#111111] flex items-center justify-center transition">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div class="bg-[#111111] relative aspect-video w-full flex flex-col items-center justify-center overflow-hidden">
-                <img id="modalBackdrop" src="" alt="خلفية المشغل" class="absolute inset-0 w-full h-full object-cover opacity-35">
-
-                <div id="playerOverlay" class="relative z-10 text-center p-6">
-                    <button onclick="startSimulatedPlayback()" class="w-20 h-20 rounded-full bg-[#8B0000] hover:bg-[#660000] text-white flex items-center justify-center shadow-2xl mx-auto mb-4 transition transform hover:scale-110">
-                        <i class="fa-solid fa-play text-3xl mr-[-4px]"></i>
-                    </button>
-                    <p class="text-white font-bold text-lg">اضغط لبدء مشاهدة الفيلم بجودة فائقة</p>
-                    <p id="activeServerText" class="text-gray-300 text-xs mt-1">السيرفر النشط: سيرفر كرتونيا السريع #1</p>
-                </div>
-
-                <div id="playerActiveScreen" class="hidden relative z-10 w-full h-full flex flex-col justify-between p-4 bg-gradient-to-t from-black/90 via-transparent to-black/50">
-                    <div class="flex items-center justify-between text-white text-xs font-bold">
-                        <span class="bg-[#8B0000] px-3 py-1 rounded-full animate-pulse">● جاري البث المباشر</span>
-                        <span id="playingMovieNameBadge">كرتونيا HD</span>
-                    </div>
-
-                    <div class="text-center my-auto">
-                        <i class="fa-solid fa-clapperboard text-5xl text-white/80 mb-3 animate-bounce"></i>
-                        <p class="text-white font-extrabold text-xl">يتم الآن عرض الفيلم...</p>
-                        <p class="text-gray-300 text-sm mt-1">استمتع بالمشاهدة بدون إعلانات مزعجة</p>
-                    </div>
-
-                    <div class="space-y-2">
-                        <div class="w-full bg-gray-600 h-1.5 rounded-full overflow-hidden">
-                            <div class="bg-[#8B0000] h-full w-1/3 rounded-full"></div>
-                        </div>
-                        <div class="flex items-center justify-between text-white text-sm">
-                            <div class="flex items-center gap-4">
-                                <button onclick="stopSimulatedPlayback()" class="hover:text-[#8B0000]"><i class="fa-solid fa-pause"></i></button>
-                                <span>00:24:15 / 01:42:00</span>
-                            </div>
-                            <div class="flex items-center gap-3">
-                                <span class="text-xs bg-white/20 px-2 py-0.5 rounded">1080p</span>
-                                <i class="fa-solid fa-volume-high"></i>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="px-6 py-3 bg-gray-100 border-b border-gray-200 flex flex-wrap items-center justify-between gap-3">
-                <div class="flex items-center gap-2 flex-wrap">
-                    <span class="text-xs font-extrabold text-[#111111] ml-1"><i class="fa-solid fa-server text-[#8B0000] ml-1"></i> سيرفرات المشاهدة:</span>
-                    <button onclick="switchServer(1, this)" class="server-btn bg-[#8B0000] text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">سيرفر كرتونيا 1</button>
-                    <button onclick="switchServer(2, this)" class="server-btn bg-white text-[#111111] border border-gray-300 hover:border-[#8B0000] text-xs font-bold px-3 py-1.5 rounded-lg transition">سيرفر احتياطي 2</button>
-                    <button onclick="switchServer(3, this)" class="server-btn bg-white text-[#111111] border border-gray-300 hover:border-[#8B0000] text-xs font-bold px-3 py-1.5 rounded-lg transition">سيرفر 4K فائق</button>
-                </div>
-
-                <button onclick="triggerDownloadToast()" class="bg-[#111111] hover:bg-gray-800 text-white text-xs font-bold px-4 py-2 rounded-lg flex items-center gap-2 transition">
-                    <i class="fa-solid fa-download"></i> تحميل مباشر
-                </button>
-            </div>
-
-            <div class="p-6 flex flex-col sm:flex-row gap-6 bg-white">
-                <img id="modalPosterImg" src="" alt="بوستر الفيلم" class="w-36 sm:w-44 h-56 object-cover rounded-xl shadow-md border border-gray-200 shrink-0 mx-auto sm:mx-0">
-
-                <div class="flex-1 space-y-3">
-                    <div class="flex flex-wrap items-center gap-2 text-xs font-bold">
-                        <span id="modalCategory" class="bg-red-50 text-[#8B0000] border border-red-200 px-3 py-1 rounded-full">مغامرات</span>
-                        <span id="modalLanguage" class="bg-gray-100 text-[#111111] px-3 py-1 rounded-full">مدبلج</span>
-                        <span id="modalYear" class="bg-gray-100 text-[#111111] px-3 py-1 rounded-full">2024</span>
-                        <span class="bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1 rounded-full flex items-center gap-1">
-                            <i class="fa-solid fa-star text-amber-500"></i> <span id="modalRating">9.0</span>
-                        </span>
-                    </div>
-
-                    <h4 class="text-lg font-extrabold text-[#111111]">قصة الفيلم:</h4>
-                    <p id="modalDescription" class="text-sm text-gray-700 leading-relaxed"></p>
-
-                    <div class="pt-4 flex items-center justify-between border-t border-gray-100">
-                        <span class="text-xs text-gray-500 font-semibold">متوفر حصرياً على منصة كرتونيا</span>
-                        <button id="deleteMovieBtn" class="text-xs text-red-700 hover:text-red-900 font-bold flex items-center gap-1 bg-red-50 hover:bg-red-100 px-3 py-1.5 rounded-lg transition">
-                            <i class="fa-solid fa-trash-can"></i> حذف الفيلم من القائمة
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-
     <!-- إشعار منبثق -->
-    <div id="toastNotification" class="fixed bottom-6 left-6 z-50 hidden items-center gap-3 bg-[#111111] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-[#8B0000] transition-all">
-        <i id="toastIcon" class="fa-solid fa-circle-check text-[#8B0000] text-lg"></i>
+    <div id="toastNotification" class="fixed bottom-6 left-6 z-50 hidden items-center gap-3 bg-[#111111] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-[#8B0000]">
+        <i class="fa-solid fa-circle-check text-[#8B0000] text-lg"></i>
         <span id="toastMessage" class="text-sm font-bold">تمت العملية بنجاح!</span>
     </div>
 
     <script>
-        const STORAGE_KEY = 'cartoonia_movies_v1';
+        (function () {
+            const STORAGE_KEY = 'cartoonia_movies_v1';
+            const FALLBACK_IMG = 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=85';
 
-        const defaultMovies = [
-            {
-                id: 1,
-                title: "الأسد الملك: رحلة العودة",
-                category: "مغامرات",
-                language: "مدبلج",
-                year: 2024,
-                rating: 9.4,
-                featured: true,
-                poster: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=800&q=85",
-                backdrop: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=85",
-                description: "في قلب السافانا الأفريقية، ينطلق الشبل الشجاع في مغامرة ملحمية لاستعادة مملكته المفقودة وتوحيد قبائل الحيوانات وسط تحديات مثيرة."
-            },
-            {
-                id: 2,
-                title: "مملكة الغيوم السحرية",
-                category: "خيال",
-                language: "مترجم",
-                year: 2025,
-                rating: 9.1,
-                featured: true,
-                poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=85",
-                backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85",
-                description: "تكتشف فتاة صغيرة ممراً سرياً يقودها إلى مدينة معلقة فوق السحاب يسكنها حراس الرياح والمخلوقات الأسطورية."
-            },
-            {
-                id: 3,
-                title: "أبطال المجرة الصغار",
-                category: "كوميديا",
-                language: "مدبلج",
-                year: 2024,
-                rating: 8.7,
-                featured: true,
-                poster: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=85",
-                backdrop: "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1400&q=85",
-                description: "مجموعة من الأصدقاء المشاغبين يجدون مركبة فضائية قديمة ويخوضون مواقف كوميدية جنونية بين الكواكب."
-            },
-            {
-                id: 4,
-                title: "حكاية بيت الشجرة",
-                category: "عائلي",
-                language: "مسلسلات",
-                year: 2023,
-                rating: 8.9,
-                featured: false,
-                poster: "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=800&q=85",
-                backdrop: "https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=1400&q=85",
-                description: "قصة دافئة ومؤثرة عن الروابط العائلية والصداقة داخل غابة خضراء مليئة بالأسرار والمفاجآت اليومية."
-            },
-            {
-                id: 5,
-                title: "سيف النور الأخير",
-                category: "مغامرات",
-                language: "مترجم",
-                year: 2025,
-                rating: 9.2,
-                featured: true,
-                poster: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=800&q=85",
-                backdrop: "https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=1400&q=85",
-                description: "مقاتل شاب يحمل إرثاً قديماً يسعى لحماية قريته من الظلام في رحلة مليئة بالمعارك والأساطير."
-            }
-        ];
+            const defaultMovies = [
+                {
+                    id: 1,
+                    title: "الأسد الملك: رحلة العودة",
+                    category: "مغامرات",
+                    language: "مدبلج",
+                    year: 2024,
+                    rating: 9.4,
+                    featured: true,
+                    poster: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=800&q=85",
+                    backdrop: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=85",
+                    description: "في قلب السافانا الأفريقية، ينطلق الشبل الشجاع في مغامرة ملحمية لاستعادة مملكته المفقودة."
+                },
+                {
+                    id: 2,
+                    title: "مملكة الغيوم السحرية",
+                    category: "خيال",
+                    language: "مترجم",
+                    year: 2025,
+                    rating: 9.1,
+                    featured: true,
+                    poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=85",
+                    backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85",
+                    description: "تكتشف فتاة صغيرة ممراً سرياً يقودها إلى مدينة معلقة فوق السحاب يسكنها حراس الرياح."
+                },
+                {
+                    id: 3,
+                    title: "أبطال المجرة الصغار",
+                    category: "كوميديا",
+                    language: "مدبلج",
+                    year: 2024,
+                    rating: 8.7,
+                    featured: true,
+                    poster: FALLBACK_IMG,
+                    backdrop: FALLBACK_IMG,
+                    description: "مجموعة من الأصدقاء المشاغبين يخوضون مواقف كوميدية بين الكواكب."
+                }
+            ];
 
-        let movies = [];
-        let activeCategory = 'الكل';
-        let activeNavFilter = 'all';
-        let searchQuery = '';
-        let currentSlideIndex = 0;
-        let sliderInterval = null;
-        let currentViewingMovieId = null;
+            let movies = [];
+            let activeCategory = 'الكل';
+            let activeNavFilter = 'all';
+            let searchQuery = '';
+            let currentSlideIndex = 0;
 
-        function loadMovies() {
-            try {
-                const saved = localStorage.getItem(STORAGE_KEY);
-                movies = saved ? JSON.parse(saved) : [...defaultMovies];
-            } catch (e) {
-                movies = [...defaultMovies];
-            }
-        }
-
-        function saveMovies() {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
-            } catch (e) {}
-        }
-
-        function restoreDefaultMovies() {
-            movies = [...defaultMovies];
-            saveMovies();
-            resetFilters();
-            renderAll();
-            showToast('تمت استعادة قائمة الأفلام الافتراضية');
-        }
-
-        function toggleSidebar() {
-            const sidebar = document.getElementById('mainSidebar');
-            const backdrop = document.getElementById('sidebarBackdrop');
-            sidebar.classList.toggle('translate-x-full');
-            backdrop.classList.toggle('hidden');
-        }
-
-        function switchView(viewName) {
-            document.querySelectorAll('.page-view').forEach(v => v.classList.add('hidden'));
-            const target = document.getElementById(`view-${viewName}`);
-            if (target) target.classList.remove('hidden');
-
-            document.querySelectorAll('.sidebar-view-btn').forEach(btn => {
-                btn.classList.remove('bg-[#8B0000]', 'text-white', 'shadow-sm');
-                btn.classList.add('text-[#111111]');
-            });
-            const activeSide = document.getElementById(`side-nav-${viewName}`);
-            if (activeSide) {
-                activeSide.classList.add('bg-[#8B0000]', 'text-white', 'shadow-sm');
-                activeSide.classList.remove('text-[#111111]');
+            function saveMovies() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+                } catch (e) {}
             }
 
-            const sidebar = document.getElementById('mainSidebar');
-            const backdrop = document.getElementById('sidebarBackdrop');
-            if (!sidebar.classList.contains('translate-x-full') && window.innerWidth < 1024) {
-                sidebar.classList.add('translate-x-full');
-                backdrop.classList.add('hidden');
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderSlider() {
-            const container = document.getElementById('heroSlidesContainer');
-            const indicators = document.getElementById('heroIndicators');
-            const featuredMovies = movies.filter(m => m.featured);
-            const slides = featuredMovies.length > 0 ? featuredMovies : movies.slice(0, 3);
-
-            if (slides.length === 0) {
-                container.innerHTML = '';
-                indicators.innerHTML = '';
-                return;
+            function loadMovies() {
+                try {
+                    const saved = localStorage.getItem(STORAGE_KEY);
+                    const parsed = saved ? JSON.parse(saved) : null;
+                    movies = Array.isArray(parsed) && parsed.length ? parsed : [...defaultMovies];
+                } catch (e) {
+                    movies = [...defaultMovies];
+                }
             }
 
-            if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+            function showToast(msg) {
+                const toast = document.getElementById('toastNotification');
+                const text = document.getElementById('toastMessage');
+                if (!toast || !text) return;
+                text.textContent = msg;
+                toast.classList.remove('hidden');
+                toast.classList.add('flex');
+                clearTimeout(window.__toastTimer);
+                window.__toastTimer = setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('flex');
+                }, 3000);
+            }
 
-            container.innerHTML = slides.map((movie, idx) => `
-                <div class="hero-slide absolute inset-0 w-full h-full ${idx === currentSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
-                    <img src="${movie.backdrop || movie.poster}" alt="${movie.title}" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
-                        <div class="max-w-2xl space-y-2">
-                            <div class="flex items-center gap-2 text-xs font-bold">
-                                <span class="bg-[#8B0000] px-3 py-1 rounded-full">${movie.category}</span>
-                                <span class="bg-white/20 backdrop-blur-md px-3 py-1 rounded-full">${movie.language}</span>
-                                <span class="bg-amber-500/90 text-black px-2.5 py-1 rounded-full"><i class="fa-solid fa-star ml-1"></i>${movie.rating}</span>
-                            </div>
-                            <h3 class="text-2xl sm:text-4xl font-black">${movie.title}</h3>
-                            <p class="text-xs sm:text-sm text-gray-200 line-clamp-2">${movie.description}</p>
-                            <div class="pt-2">
-                                <button onclick="openPlayerModal(${movie.id})" class="bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-lg transition inline-flex items-center gap-2">
-                                    <i class="fa-solid fa-play"></i> مشاهدة الآن
-                                </button>
+            function openPublishModal() {
+                const modal = document.getElementById('publishModal');
+                if (!modal) return;
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closePublishModal() {
+                const modal = document.getElementById('publishModal');
+                if (!modal) return;
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }
+
+            function toggleSidebar(forceClose) {
+                const sidebar = document.getElementById('mainSidebar');
+                const backdrop = document.getElementById('sidebarBackdrop');
+                if (!sidebar || !backdrop) return;
+                if (forceClose) {
+                    sidebar.classList.add('translate-x-full');
+                    backdrop.classList.add('hidden');
+                    return;
+                }
+                sidebar.classList.toggle('translate-x-full');
+                backdrop.classList.toggle('hidden');
+            }
+
+            function switchView(viewName) {
+                document.querySelectorAll('.page-view').forEach(v => v.classList.add('hidden'));
+                const target = document.getElementById('view-' + viewName);
+                if (target) target.classList.remove('hidden');
+                if (window.innerWidth < 1024) toggleSidebar(true);
+            }
+
+            function renderSlider() {
+                const container = document.getElementById('heroSlidesContainer');
+                const indicators = document.getElementById('heroIndicators');
+                if (!container) return;
+
+                const featured = movies.filter(m => m.featured);
+                const slides = featured.length ? featured : movies;
+                if (!slides.length) {
+                    container.innerHTML = '';
+                    return;
+                }
+                if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
+
+                container.innerHTML = slides.map((m, idx) => `
+                    <div class="hero-slide absolute inset-0 w-full h-full ${idx === currentSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
+                        <img src="${m.backdrop || m.poster || FALLBACK_IMG}" alt="${m.title}" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
+                            <div class="max-w-2xl space-y-2">
+                                <div class="flex items-center gap-2 text-xs font-bold">
+                                    <span class="bg-[#8B0000] px-3 py-1 rounded-full">${m.category}</span>
+                                    <span class="bg-white/20 px-3 py-1 rounded-full">${m.language}</span>
+                                    <span class="bg-amber-500 text-black px-2.5 py-1 rounded-full"><i class="fa-solid fa-star ml-1"></i>${m.rating}</span>
+                                </div>
+                                <h3 class="text-2xl sm:text-4xl font-black">${m.title}</h3>
+                                <p class="text-xs sm:text-sm text-gray-200 line-clamp-2">${m.description}</p>
                             </div>
                         </div>
                     </div>
-                </div>
-            `).join('');
+                `).join('');
 
-            indicators.innerHTML = slides.map((_, idx) => `
-                <button onclick="goToSlide(${idx})" class="w-2.5 h-2.5 rounded-full transition ${idx === currentSlideIndex ? 'bg-[#8B0000] w-6' : 'bg-gray-400'}"></button>
-            `).join('');
-        }
+                if (indicators) {
+                    indicators.innerHTML = slides.map((_, idx) => `
+                        <button type="button" data-slide="${idx}" class="slide-dot h-2.5 rounded-full transition cursor-pointer ${idx === currentSlideIndex ? 'bg-[#8B0000] w-6' : 'bg-gray-400 w-2.5'}"></button>
+                    `).join('');
 
-        function nextSlide() {
-            const featuredMovies = movies.filter(m => m.featured);
-            const total = (featuredMovies.length > 0 ? featuredMovies : movies.slice(0, 3)).length;
-            if (!total) return;
-            currentSlideIndex = (currentSlideIndex + 1) % total;
-            renderSlider();
-        }
+                    indicators.querySelectorAll('.slide-dot').forEach(dot => {
+                        dot.addEventListener('click', () => {
+                            currentSlideIndex = parseInt(dot.getAttribute('data-slide'), 10) || 0;
+                            renderSlider();
+                        });
+                    });
+                }
+            }
 
-        function prevSlide() {
-            const featuredMovies = movies.filter(m => m.featured);
-            const total = (featuredMovies.length > 0 ? featuredMovies : movies.slice(0, 3)).length;
-            if (!total) return;
-            currentSlideIndex = (currentSlideIndex - 1 + total) % total;
-            renderSlider();
-        }
+            function nextSlide() {
+                const featured = movies.filter(m => m.featured);
+                const slides = featured.length ? featured : movies;
+                if (!slides.length) return;
+                currentSlideIndex = (currentSlideIndex + 1) % slides.length;
+                renderSlider();
+            }
 
-        function goToSlide(idx) {
-            currentSlideIndex = idx;
-            renderSlider();
-        }
+            function prevSlide() {
+                const featured = movies.filter(m => m.featured);
+                const slides = featured.length ? featured : movies;
+                if (!slides.length) return;
+                currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
+                renderSlider();
+            }
 
-        function startSliderAutoPlay() {
-            clearInterval(sl
+            function renderMoviesGrid() {
+                const grid = document.getElementById('moviesGrid');
+                const emptyState = document.getElementById('emptyState');
+                const label = document.getElementById('moviesCountLabel');
+                if (!grid) return;
+
+                const filtered = movies.filter(m => {
+                    const catOk = activeCategory === 'الكل' || m.category === activeCategory;
+                    const navOk = activeNavFilter === 'all' || (activeNavFilter === 'top' ? m.rating >= 9 : m.language === activeNavFilter);
+                    const q = searchQuery.trim().toLowerCase();
+                    const qOk = !q || m.title.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
+                    return catOk && navOk && qOk;
+                });
+
+                if (label) label.textContent = 'عدد الأفلام المعروضة: ' + filtered.length;
+
+                if (!filtered.length) {
+                    grid.innerHTML = '';
+                    if (emptyState) emptyState.classList.remove('hidden');
+                    return;
+                }
+
+                if (emptyState) emptyState.classList.add('hidden');
+                grid.innerHTML = filtered.map(m => `
+                    <article class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+                        <div class="relative aspect-[2/3] overflow-hidden bg-gray-100">
+                            <img src="${m.poster || FALLBACK_IMG}" alt="${m.title}" class="w-full h-full object-cover">
+                            <span class="absolute top-2.5 right-2.5 bg-[#8B0000] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">${m.language}</span>
+                            <span class="absolute top-2.5 left-2.5 bg-black/75 text-amber-400 text-xs font-bold px-2 py-0.5 rounded-lg"><i class="fa-solid fa-star ml-1"></i>${m.rating}</span>
+                        </div>
+                        <div class="p-3.5 flex-1 flex flex-col justify-between">
+                            <div>
+                                <span class="text-[11px] font-bold text-[#8B0000]">${m.category} • ${m.year}</span>
+                                <h3 class="font-extrabold text-sm text-[#111111] mt-0.5 line-clamp-1">${m.title}</h3>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1.5 line-clamp-2">${m.description}</p>
+                        </div>
+                    </article>
+                `).join('');
+            }
+
+            function renderAll() {
+                renderSlider();
+                renderMoviesGrid();
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                loadMovies();
+                renderAll();
+                setInterval(nextSlide, 5000);
+
+                document.querySelectorAll('[data-open-publish]').forEach(btn => {
+                    btn.addEventListener('click', openPublishModal);
+                });
+
+                document.getElementById('closePublishModalBtn')?.addEventListener('click', closePublishModal);
+                document.getElementById('cancelPublishBtn')?.addEventListener('click', closePublishModal);
+                document.getElementById('openSidebarBtn')?.addEventListener('click', () => toggleSidebar(false));
+                document.getElementById('closeSidebarBtn')?.addEventListener('click', () => toggleSidebar(true));
+                document.getElementById('sidebarBackdrop')?.addEventListener('click', () => toggleSidebar(true));
+                document.getElementById('nextSlideBtn')?.addEventListener('click', nextSlide);
+                document.getElementById('prevSlideBtn')?.addEventListener('click', prevSlide);
+
+                document.getElementById('brandHomeBtn')?.addEventListener('click', () => {
+                    activeCategory = 'الكل';
+                    activeNavFilter = 'all';
+                    switchView('home');
+                    renderAll();
+                });
+
+                document.getElementById('mobileBrandHomeBtn')?.addEventListener('click', () => {
+                    activeCategory = 'الكل';
+                    activeNavFilter = 'all';
+                    switchView('home');
+                    renderAll();
+                });
+
+                document.querySelectorAll('[data-view]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const v = btn.getAttribute('data-view');
+                        if (v) switchView(v);
+                    });
+                });
+
+                document.querySelectorAll('[data-nav]').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeNavFilter = btn.getAttribute('data-nav') || 'all';
+                        switchView('home');
+                        renderMoviesGrid();
+                    });
+                });
+
+                document.querySelectorAll('.cat-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        activeCategory = btn.getAttribute('data-category') || 'الكل';
+                        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('bg-[#8B0000]', 'text-white', 'active'));
+                        btn.classList.add('bg-[#8B0000]', 'text-white', 'active');
+                        renderMoviesGrid();
+                    });
+                });
+
+                document.getElementById('searchInput')?.addEventListener('input', (e) => {
+                    searchQuery = e.target.value || '';
+                    switchView('home');
+                    renderMoviesGrid();
+                });
+
+                document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+                    activeCategory = 'الكل';
+                    activeNavFilter = 'all';
+                    searchQuery = '';
+                    const s = document.getElementById('searchInput');
+                    if (s) s.value = '';
+                    renderMoviesGrid();
+                });
+
+                document.querySelectorAll('.preset-poster-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const inp = document.getElementById('moviePoster');
+                        if (inp) inp.value = btn.getAttribute('data-preset') || '';
+                    });
+                });
+
+                document.getElementById('publishForm')?.addEventListener('submit', function (e) {
+                    e.preventDefault();
+                    const title = (document.getElementById('movieTitle')?.value || '').trim();
+                    if (!title) return;
+                    const category = document.getElementById('movieCategory')?.value || 'مغامرات';
+                    const year = parseInt(document.getElementById('movieYear')?.value || '2025', 10);
+                    const rating = parseFloat(document.getElementById('movieRating')?.value || '8.8');
+                    const language = document.getElementById('movieLanguage')?.value || 'مدبلج';
+                    const posterVal = (document.getElementById('moviePoster')?.value || '').trim();
+                    const description = (document.getElementById('movieDescription')?.value || '').trim();
+                    const featured = !!document.getElementById('movieFeatured')?.checked;
+                    const poster = posterVal || FALLBACK_IMG;
+
+                    movies.unshift({
+                        id: Date.now(),
+                        title, category, year, rating, language, featured,
+                        poster, backdrop: poster, description
+                    });
+
+                    saveMovies();
+                    renderAll();
+                    e.target.reset();
+                    closePublishModal();
+                    showToast('تم نشر فيلم "' + title + '" بنجاح!');
+                });
+
+                document.getElementById('restoreMoviesBtn')?.addEventListener('click', () => {
+                    movies = [...defaultMovies];
+                    saveMovies();
+                    renderAll();
+                    showToast('تمت استعادة قائمة الأفلام الافتراضية');
+                });
+
+                document.querySelectorAll('.faq-toggle-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        btn.nextElementSibling?.classList.toggle('hidden');
+                    });
+                });
+
+                document.getElementById('contactForm')?.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    e.target.reset();
+                    showToast('تم إرسال رسالتك بنجاح!');
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
