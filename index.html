@@ -3,29 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>كرتونيا | عالم أفلام الكرتون والأنيميشن</title>
-
+    <title>Vie Tv | منصة المسلسلات التركية والأفلام العالمية</title>
+    
+    <!-- استيراد خط Cairo العربي العصري -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- استيراد مكتبة Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
 
     <script>
         tailwind.config = {
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Cairo', 'sans-serif'],
+                        cairo: ['Cairo', 'sans-serif'],
                     },
                     colors: {
-                        brand: {
-                            red: '#8B0000',
-                            redHover: '#660000',
-                            black: '#111111',
-                            white: '#FFFFFF',
-                            card: '#F9FAFB',
-                            border: '#E5E7EB'
+                        vieYellow: {
+                            50: '#fefce8',
+                            100: '#fef9c3',
+                            200: '#fef08a',
+                            300: '#fde047',
+                            400: '#facc15',
+                            500: '#eab308',
+                            600: '#ca8a04',
                         }
                     }
                 }
@@ -36,803 +42,839 @@
     <style>
         body {
             font-family: 'Cairo', sans-serif;
-            background-color: #FFFFFF;
-            color: #111111;
+            background-color: #ffffff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(250, 204, 21, 0.35) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(254, 240, 138, 0.5) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(234, 179, 8, 0.25) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(255, 255, 255, 0.95) 0px, transparent 50%);
+            background-attachment: fixed;
+            color: #0f172a;
             overflow-x: hidden;
         }
 
+        /* تأثيرات الزجاج (Glassmorphism) */
         .glass-panel {
-            background: rgba(255, 255, 255, 0.85);
+            background: rgba(255, 255, 255, 0.72);
             backdrop-filter: blur(18px);
             -webkit-backdrop-filter: blur(18px);
-            border: 1px solid rgba(139, 0, 0, 0.14);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 35px -5px rgba(234, 179, 8, 0.14), 0 4px 16px -2px rgba(15, 23, 42, 0.04);
         }
 
-        .glass-header {
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid rgba(139, 0, 0, 0.12);
-            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+        .glass-navbar {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.45);
+            box-shadow: 0 4px 25px rgba(234, 179, 8, 0.1);
         }
 
         .glass-card {
-            background: rgba(255, 255, 255, 0.92);
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.95);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.05);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            background: rgba(255, 255, 255, 0.95);
+            border-color: #facc15;
+            box-shadow: 0 20px 35px -10px rgba(234, 179, 8, 0.28);
+        }
+
+        .glass-modal-backdrop {
+            background: rgba(15, 23, 42, 0.58);
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(229, 231, 235, 0.9);
         }
 
-        .hero-slide {
-            transition: opacity 0.6s ease-in-out;
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1.5px solid rgba(203, 213, 225, 0.75);
+            transition: all 0.2s ease;
         }
 
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        .glass-input:focus {
+            background: #ffffff;
+            border-color: #eab308;
+            box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.28);
+            outline: none;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+
+        /* شريط تمرير أنيق */
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+
+        .ambient-blob {
+            position: fixed;
+            border-radius: 9999px;
+            filter: blur(85px);
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.7;
         }
     </style>
 </head>
-<body class="bg-white text-[#111111] antialiased selection:bg-[#8B0000] selection:text-white relative">
+<body class="min-h-screen flex flex-col justify-between selection:bg-yellow-300 selection:text-slate-900">
 
-    <!-- خلفية زخرفية خفيفة -->
-    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
-        <div class="absolute -top-24 -right-24 w-96 h-96 rounded-full bg-[#8B0000]/[0.05] blur-3xl"></div>
-        <div class="absolute top-1/2 -left-24 w-80 h-80 rounded-full bg-gray-200/50 blur-3xl"></div>
-    </div>
+    <!-- كرات إضاءة خلفية ناعمة -->
+    <div class="ambient-blob w-96 h-96 bg-yellow-300/45 -top-20 -right-20"></div>
+    <div class="ambient-blob w-[28rem] h-[28rem] bg-amber-200/45 top-1/3 -left-32"></div>
+    <div class="ambient-blob w-80 h-80 bg-yellow-400/30 bottom-10 right-1/4"></div>
 
-    <!-- خلفية اللوحة الجانبية على الهواتف -->
-    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/40 z-40 hidden lg:hidden"></div>
-
-    <!-- اللوحة الجانبية -->
-    <aside id="mainSidebar" class="fixed top-0 right-0 bottom-0 w-72 z-50 glass-panel border-l border-[#8B0000]/15 transform translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out flex flex-col justify-between overflow-y-auto">
-        <div>
-            <div class="h-20 px-6 flex items-center justify-between border-b border-[#8B0000]/10">
-                <div id="brandHomeBtn" class="flex items-center gap-3 cursor-pointer">
-                    <div class="w-10 h-10 rounded-xl bg-[#8B0000] flex items-center justify-center text-white shadow-md">
-                        <i class="fa-solid fa-film text-lg"></i>
+    <!-- الشريط العلوي الزجاجي (Navbar) -->
+    <header class="glass-navbar sticky top-0 z-40 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 py-3.5">
+                
+                <!-- شعار Vie Tv -->
+                <a href="#" onclick="resetFilters(event)" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-yellow-400 to-amber-500 flex items-center justify-center shadow-lg shadow-yellow-500/30 group-hover:scale-105 transition-transform">
+                        <i data-lucide="tv" class="w-6 h-6 text-slate-950 stroke-[2.5]"></i>
                     </div>
-                    <div>
-                        <span class="text-2xl font-black text-[#8B0000] tracking-tight block leading-none">كرتونيا</span>
-                        <span class="text-[10px] font-bold text-gray-500">عالم الأنيميشن العربي</span>
+                    <div class="flex flex-col">
+                        <div class="flex items-center gap-1">
+                            <span class="text-2xl font-black tracking-tight text-slate-900">Vie</span>
+                            <span class="text-2xl font-black tracking-tight px-2 py-0.5 rounded-lg bg-yellow-400 text-slate-950 shadow-sm">Tv</span>
+                        </div>
+                        <span class="text-[11px] font-bold text-slate-500 -mt-0.5">منصتك الشخصية للدراما والأفلام</span>
                     </div>
+                </a>
+
+                <!-- أزرار التصفية السريعة (سطح المكتب) -->
+                <nav class="hidden md:flex items-center gap-2 bg-white/70 p-1.5 rounded-2xl border border-white shadow-inner">
+                    <button onclick="setFilter('all')" id="nav-filter-all" class="filter-btn px-4 py-2 rounded-xl text-sm font-extrabold transition-all bg-yellow-400 text-slate-950 shadow-sm cursor-pointer">
+                        الكل
+                    </button>
+                    <button onclick="setFilter('turkish')" id="nav-filter-turkish" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-white/90 transition-all cursor-pointer">
+                        مسلسلات تركية
+                    </button>
+                    <button onclick="setFilter('movies')" id="nav-filter-movies" class="filter-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-700 hover:bg-white/90 transition-all cursor-pointer">
+                        أفلام عالمية
+                    </button>
+                </nav>
+
+                <!-- شريط البحث وزر النشر -->
+                <div class="flex items-center gap-2.5 flex-1 sm:flex-initial justify-end">
+                    <div class="relative flex-1 sm:w-60 lg:w-72">
+                        <input type="text" id="searchInput" oninput="handleSearch(this.value)" placeholder="ابحث في مكتبتك..." 
+                            class="glass-input w-full pl-4 pr-10 py-2.5 rounded-2xl text-sm font-medium text-slate-800 placeholder-slate-400">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                    </div>
+
+                    <!-- زر نشر جديد -->
+                    <button onclick="openPublishModal()" 
+                        class="flex items-center gap-2 bg-gradient-to-l from-yellow-400 via-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black px-4 sm:px-5 py-2.5 rounded-2xl shadow-lg shadow-yellow-500/30 hover:shadow-yellow-500/45 active:scale-95 transition-all whitespace-nowrap cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-5 h-5 stroke-[2.5]"></i>
+                        <span>نشر جديد</span>
+                    </button>
                 </div>
-                <button type="button" id="closeSidebarBtn" class="lg:hidden w-9 h-9 rounded-xl bg-white hover:bg-gray-100 text-[#111111] flex items-center justify-center border border-gray-200">
-                    <i class="fa-solid fa-xmark"></i>
+            </div>
+
+            <!-- أزرار التصفية للهواتف الذكية -->
+            <div class="flex md:hidden items-center gap-2 pb-3">
+                <button onclick="setFilter('all')" id="mob-filter-all" class="filter-btn-mob flex-1 py-2 px-3 rounded-xl text-xs font-extrabold bg-yellow-400 text-slate-950 shadow-sm text-center">
+                    الكل
+                </button>
+                <button onclick="setFilter('turkish')" id="mob-filter-turkish" class="filter-btn-mob flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/80 text-slate-700 text-center">
+                    مسلسلات تركية
+                </button>
+                <button onclick="setFilter('movies')" id="mob-filter-movies" class="filter-btn-mob flex-1 py-2 px-3 rounded-xl text-xs font-bold bg-white/80 text-slate-700 text-center">
+                    أفلام عالمية
                 </button>
             </div>
-
-            <div class="p-4">
-                <button type="button" data-open-publish class="w-full bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm py-3 px-4 rounded-xl shadow-md transition flex items-center justify-center gap-2 active:scale-95 cursor-pointer">
-                    <i class="fa-solid fa-cloud-arrow-up"></i>
-                    <span>نشر فيلم جديد</span>
-                </button>
-            </div>
-
-            <div class="px-4 py-2">
-                <p class="px-3 text-[11px] font-extrabold text-gray-400 uppercase tracking-wider mb-2">القائمة الرئيسية</p>
-                <nav class="space-y-1.5 font-bold text-sm">
-                    <button type="button" data-view="home" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl bg-[#8B0000] text-white shadow-sm transition cursor-pointer">
-                        <i class="fa-solid fa-house w-5 text-center"></i>
-                        <span>الصفحة الرئيسية</span>
-                    </button>
-                    <button type="button" data-view="help" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#111111] hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">
-                        <i class="fa-solid fa-circle-question w-5 text-center"></i>
-                        <span>المساعدة والأسئلة</span>
-                    </button>
-                    <button type="button" data-view="contact" class="sidebar-view-btn w-full flex items-center gap-3 px-3.5 py-3 rounded-xl text-[#111111] hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">
-                        <i class="fa-solid fa-envelope-open-text w-5 text-center"></i>
-                        <span>الاتصال بنا</span>
-                    </button>
-                </nav>
-            </div>
-
-            <div class="px-4 py-3 mt-2 border-t border-[#8B0000]/10">
-                <p class="px-3 text-[11px] font-extrabold text-gray-400 uppercase tracking-wider mb-2">تصفح سريع</p>
-                <nav class="space-y-1 font-bold text-xs text-[#111111]">
-                    <button type="button" data-nav="مدبلج" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-microphone-lines text-[#8B0000] w-4"></i> أفلام مدبلجة</span>
-                        <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
-                    </button>
-                    <button type="button" data-nav="مترجم" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-closed-captioning text-[#8B0000] w-4"></i> أفلام مترجمة</span>
-                        <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
-                    </button>
-                    <button type="button" data-nav="مسلسلات" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-tv text-[#8B0000] w-4"></i> مسلسلات كرتون</span>
-                        <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
-                    </button>
-                    <button type="button" data-nav="top" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-white hover:text-[#8B0000] transition cursor-pointer">
-                        <span class="flex items-center gap-2.5"><i class="fa-solid fa-fire text-[#8B0000] w-4"></i> الأكثر مشاهدة</span>
-                        <i class="fa-solid fa-chevron-left text-[10px] text-gray-400"></i>
-                    </button>
-                </nav>
-            </div>
         </div>
-
-        <div class="p-4 m-4 rounded-2xl bg-white/80 border border-[#8B0000]/10 text-center">
-            <p class="text-xs font-extrabold text-[#8B0000]">منصة كرتونيا</p>
-            <p class="text-[11px] text-gray-600 mt-0.5">مشاهدة ونشر أفلام الأنيميشن مجاناً</p>
-        </div>
-    </aside>
+    </header>
 
     <!-- المحتوى الرئيسي -->
-    <div class="lg:pr-72 min-h-screen flex flex-col relative z-10">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 w-full flex-1">
+        
+        <!-- قسم العرض الرئيسي (Hero Section) -->
+        <section id="heroSection" class="mb-8"></section>
 
-        <!-- شريط التنقل العلوي -->
-        <header class="sticky top-0 z-30 glass-header">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="flex items-center justify-between h-20 gap-3">
-                    <div class="flex items-center gap-3">
-                        <button type="button" id="openSidebarBtn" aria-label="فتح القائمة"
-                            class="lg:hidden w-11 h-11 rounded-xl bg-white hover:bg-gray-50 border border-gray-200 text-[#111111] hover:text-[#8B0000] flex items-center justify-center shadow-xs transition cursor-pointer">
-                            <i class="fa-solid fa-bars-staggered text-lg"></i>
-                        </button>
-
-                        <div id="mobileBrandHomeBtn" class="flex lg:hidden items-center gap-2 cursor-pointer">
-                            <span class="text-2xl font-black text-[#8B0000]">كرتونيا</span>
-                        </div>
-                    </div>
-
-                    <nav class="hidden md:flex items-center gap-2 bg-white/80 px-3 py-1.5 rounded-2xl border border-[#8B0000]/10 font-bold text-sm text-[#111111]">
-                        <button type="button" data-view="home" data-nav="all" class="nav-link px-3.5 py-1.5 rounded-xl bg-[#8B0000] text-white transition cursor-pointer">الرئيسية</button>
-                        <button type="button" data-view="home" data-nav="مدبلج" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">مدبلجة</button>
-                        <button type="button" data-view="home" data-nav="مترجم" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">مترجمة</button>
-                        <button type="button" data-view="help" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">المساعدة</button>
-                        <button type="button" data-view="contact" class="nav-link px-3.5 py-1.5 rounded-xl hover:bg-[#8B0000]/10 hover:text-[#8B0000] transition cursor-pointer">اتصل بنا</button>
-                    </nav>
-
-                    <div class="flex items-center gap-2.5 flex-1 md:flex-initial justify-end max-w-md">
-                        <div class="relative flex-1 sm:w-60">
-                            <input type="text" id="searchInput"
-                                placeholder="ابحث عن فيلم كرتون..."
-                                class="w-full bg-white text-[#111111] placeholder-gray-500 text-sm rounded-xl py-2.5 pr-10 pl-4 border border-gray-200 focus:outline-none focus:border-[#8B0000] transition">
-                            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-sm"></i>
-                        </div>
-
-                        <button type="button" data-open-publish
-                            class="shrink-0 bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm px-4 py-2.5 rounded-xl shadow-md transition flex items-center gap-2 active:scale-95 cursor-pointer">
-                            <i class="fa-solid fa-plus"></i>
-                            <span class="hidden sm:inline">نشر فيلم</span>
-                        </button>
-                    </div>
+        <!-- شريط العنوان والإحصائيات -->
+        <div id="libraryHeaderBar" class="flex flex-wrap items-center justify-between gap-4 mb-6">
+            <div class="flex items-center gap-3">
+                <div class="w-2.5 h-8 rounded-full bg-yellow-400 shadow-sm"></div>
+                <div>
+                    <h2 id="sectionHeading" class="text-xl sm:text-2xl font-black text-slate-900">مكتبة Vie Tv المنشورة</h2>
+                    <p id="sectionSubheading" class="text-xs sm:text-sm text-slate-500 font-medium">جميع المسلسلات والحلقات والأفلام المرفوعة من هاتفك محفوظة وجاهزة للمشاهدة</p>
                 </div>
             </div>
-        </header>
 
-        <!-- الصفحة الرئيسية -->
-        <div id="view-home" class="page-view flex-1">
-            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4">
-                <div class="flex items-center justify-between mb-3">
-                    <div class="flex items-center gap-2">
-                        <span class="w-2.5 h-6 bg-[#8B0000] rounded-full inline-block"></span>
-                        <h2 class="text-lg sm:text-xl font-extrabold text-[#111111]">الأفلام الرائجة حالياً</h2>
-                    </div>
-                    <span class="text-xs font-semibold text-[#111111] glass-card px-3 py-1 rounded-full">
-                        <i class="fa-solid fa-fire text-[#8B0000] ml-1"></i> يتجدد تلقائياً
-                    </span>
-                </div>
-
-                <div id="heroSlider" class="relative w-full h-[350px] sm:h-[430px] md:h-[460px] rounded-2xl overflow-hidden shadow-xl border border-gray-200 bg-gray-100 group">
-                    <div id="heroSlidesContainer" class="w-full h-full relative"></div>
-
-                    <button type="button" id="prevSlideBtn" aria-label="السابق"
-                        class="absolute right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-panel text-[#111111] hover:text-[#8B0000] flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-chevron-right text-lg"></i>
-                    </button>
-                    <button type="button" id="nextSlideBtn" aria-label="التالي"
-                        class="absolute left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full glass-panel text-[#111111] hover:text-[#8B0000] flex items-center justify-center transition cursor-pointer">
-                        <i class="fa-solid fa-chevron-left text-lg"></i>
-                    </button>
-
-                    <div id="heroIndicators" class="absolute bottom-4 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2 glass-panel px-3.5 py-2 rounded-full"></div>
-                </div>
-            </section>
-
-            <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8 pb-4 border-b border-gray-200">
-                    <div>
-                        <h1 id="sectionTitle" class="text-2xl sm:text-3xl font-black text-[#111111]">أحدث أفلام الكرتون</h1>
-                        <p class="text-sm text-gray-600 mt-1">استمتع بمشاهدة وتحميل أروع أفلام الكرتون والأنيميشن بجودة عالية</p>
-                    </div>
-
-                    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar p-1.5 rounded-2xl glass-panel" id="categoryFilters">
-                        <button type="button" data-category="الكل" class="cat-btn active bg-[#8B0000] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition shrink-0 cursor-pointer">الكل</button>
-                        <button type="button" data-category="مغامرات" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">مغامرات</button>
-                        <button type="button" data-category="كوميديا" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">كوميديا</button>
-                        <button type="button" data-category="خيال" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">خيال وفانتازيا</button>
-                        <button type="button" data-category="عائلي" class="cat-btn hover:bg-[#8B0000]/10 text-[#111111] px-4 py-2 rounded-xl text-sm font-bold transition shrink-0 cursor-pointer">عائلي</button>
-                    </div>
-                </div>
-
-                <div class="flex items-center justify-between mb-6 text-sm text-gray-600 font-semibold">
-                    <span id="moviesCountLabel">يتم عرض جميع الأفلام</span>
-                    <button type="button" data-open-publish class="text-[#8B0000] hover:underline font-bold flex items-center gap-1 cursor-pointer">
-                        <i class="fa-solid fa-circle-plus"></i> أضف فيلماً للمكتبة
-                    </button>
-                </div>
-
-                <div id="moviesGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 xl:grid-cols-5 gap-4 sm:gap-6"></div>
-
-                <div id="emptyState" class="hidden text-center py-16 glass-panel rounded-2xl mt-4">
-                    <i class="fa-solid fa-film text-5xl text-gray-300 mb-4"></i>
-                    <h3 class="text-xl font-bold text-[#111111] mb-2">عذراً، لم نجد أفلاماً مطابقة لبحثك</h3>
-                    <p class="text-gray-500 text-sm mb-5">جرب البحث بكلمة أخرى أو قم بنشر هذا الفيلم بنفسك الآن!</p>
-                    <button type="button" id="resetFiltersBtn" class="bg-[#8B0000] text-white px-6 py-2.5 rounded-xl font-bold text-sm hover:bg-[#660000] transition cursor-pointer">
-                        عرض جميع الأفلام
-                    </button>
-                </div>
-            </main>
+            <div class="flex items-center gap-2">
+                <span id="itemsCountBadge" class="glass-panel px-4 py-2 rounded-xl text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+                    <i data-lucide="hard-drive" class="w-3.5 h-3.5 text-amber-500"></i>
+                    <span>0 عمل محفوظ</span>
+                </span>
+            </div>
         </div>
 
-        <!-- صفحة المساعدة -->
-        <section id="view-help" class="page-view hidden flex-1 max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="glass-panel rounded-3xl p-6 sm:p-10 mb-8">
-                <div class="flex items-center gap-3 mb-3">
-                    <span class="w-12 h-12 rounded-2xl bg-[#8B0000] text-white flex items-center justify-center text-xl shadow-md">
-                        <i class="fa-solid fa-circle-question"></i>
-                    </span>
+        <!-- شبكة عرض الأعمال (Grid) -->
+        <section id="mediaGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+            <!-- البطاقات يتم توليدها هنا -->
+        </section>
+
+        <!-- البطاقة الترحيبية عند خلو المكتبة (توجيه لرفع أول فيلم أو مسلسل من الهاتف) -->
+        <div id="emptyState" class="hidden glass-panel rounded-3xl p-8 sm:p-14 text-center my-6 border-2 border-dashed border-yellow-400/80">
+            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-yellow-300 to-amber-400 text-slate-950 flex items-center justify-center mx-auto mb-6 shadow-xl shadow-yellow-400/30">
+                <i data-lucide="smartphone" class="w-12 h-12 stroke-[2]"></i>
+            </div>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900 mb-3">مرحباً بك في منصتك الخاصة Vie Tv!</h3>
+            <p class="text-slate-600 text-sm sm:text-base max-w-xl mx-auto mb-8 leading-relaxed font-medium">
+                ارفع مسلسلاتك التركية بحلقاتها الكاملة وأفلامك العالمية مباشرة من ذاكرة هاتفك أو المعرض. يتم حفظ جميع الفيديوهات والبوسترات داخل قاعدة بيانات التطبيق لتعمل معك في أي وقت بدون إنترنت أو روابط خارجية.
+            </p>
+            <button onclick="openPublishModal()" class="inline-flex items-center gap-3 bg-gradient-to-l from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black text-base px-8 py-4 rounded-2xl shadow-xl shadow-yellow-500/30 hover:scale-105 active:scale-95 transition-all cursor-pointer">
+                <i data-lucide="upload-cloud" class="w-6 h-6"></i>
+                <span>+ نشر أول مسلسل أو فيلم من الهاتف</span>
+            </button>
+        </div>
+
+    </main>
+
+    <!-- التذييل الزجاجي (Footer) -->
+    <footer class="glass-panel border-t border-white mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-yellow-400 flex items-center justify-center shadow-sm">
+                        <i data-lucide="tv" class="w-5 h-5 text-slate-950"></i>
+                    </div>
                     <div>
-                        <h1 class="text-2xl sm:text-3xl font-black text-[#8B0000]">مركز المساعدة والدعم</h1>
-                        <p class="text-sm text-[#111111]/75 font-semibold">كل ما تحتاج معرفته حول استخدام منصة كرتونيا ومشاهدة ونشر الأفلام</p>
+                        <span class="text-base font-black text-slate-900">Vie <span class="text-amber-500">Tv</span></span>
+                        <p class="text-xs text-slate-500">منصة النشر المباشر من الهاتف للمسلسلات التركية والأفلام العالمية</p>
                     </div>
                 </div>
-            </div>
 
-            <div class="space-y-4">
-                <div class="glass-panel rounded-2xl overflow-hidden">
-                    <button type="button" class="faq-toggle-btn w-full px-6 py-5 text-right flex items-center justify-between font-extrabold text-[#111111] hover:text-[#8B0000] transition cursor-pointer">
-                        <span>1. كيف يمكنني نشر فيلم كرتون مع رابط الفيديو؟</span>
-                        <i class="fa-solid fa-chevron-down text-[#8B0000]"></i>
-                    </button>
-                    <div class="faq-answer px-6 pb-5 text-sm text-gray-700 leading-relaxed border-t border-gray-100 pt-3">
-                        اضغط على زر <strong>"+ نشر فيلم"</strong>، وأدخل العنوان والبوستر ورابط الفيديو (مثل رابط YouTube أو رابط فيديو مباشر)، ثم اضغط على "نشر الفيلم الآن".
-                    </div>
-                </div>
-            </div>
-
-            <div class="mt-8 text-center">
-                <button type="button" data-view="contact" class="bg-[#8B0000] hover:bg-[#660000] text-white font-bold px-6 py-3 rounded-xl shadow-md transition cursor-pointer">
-                    تواصل معنا مباشرة
+                <button onclick="openPublishModal()" class="px-5 py-2.5 rounded-xl bg-yellow-400 hover:bg-yellow-500 text-slate-950 text-xs font-black shadow-sm transition-all cursor-pointer flex items-center gap-1.5">
+                    <i data-lucide="plus" class="w-4 h-4"></i>
+                    <span>رفع مسلسل أو فيلم جديد</span>
                 </button>
             </div>
-        </section>
+        </div>
+    </footer>
 
-        <!-- صفحة الاتصال بنا -->
-        <section id="view-contact" class="page-view hidden flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
-            <div class="glass-panel rounded-3xl p-6 sm:p-8 max-w-2xl mx-auto">
-                <h1 class="text-2xl font-black text-[#8B0000] mb-4">الاتصال بنا</h1>
-                <form id="contactForm" class="space-y-4">
-                    <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">الاسم الكامل</label>
-                        <input type="text" id="contactName" required placeholder="أدخل اسمك"
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-300 text-[#111111] font-semibold">
+    <!-- =====================================================================
+         نافذة النشر والتعديل المنبثقة (رفع مباشر من الهاتف + حلقات متعددة)
+    ====================================================================== -->
+    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 glass-modal-backdrop overflow-y-auto">
+        <div class="glass-panel bg-white/95 rounded-3xl max-w-3xl w-full max-h-[93vh] overflow-y-auto shadow-2xl border border-white p-4 sm:p-7 relative my-auto">
+            
+            <!-- رأس النافذة -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-200/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-yellow-400 flex items-center justify-center text-slate-950 shadow-md shadow-yellow-400/30">
+                        <i data-lucide="folder-up" class="w-6 h-6"></i>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">نص الرسالة</label>
-                        <textarea id="contactMessage" rows="4" required placeholder="اكتب رسالتك هنا..."
-                            class="w-full px-4 py-2.5 rounded-xl bg-white border border-gray-300 text-[#111111] text-sm"></textarea>
+                        <h3 id="modalTitle" class="text-lg sm:text-xl font-black text-slate-900">نشر عمل جديد من الهاتف</h3>
+                        <p class="text-xs text-slate-500 font-medium">اختر البوستر والفيديوهات من ذاكرة الهاتف وسيتم حفظها دائماً في Vie Tv</p>
                     </div>
-                    <button type="submit" class="bg-[#8B0000] hover:bg-[#660000] text-white font-bold px-8 py-3 rounded-xl shadow-md transition cursor-pointer">
-                        إرسال الرسالة
-                    </button>
-                </form>
+                </div>
+                <button onclick="closePublishModal()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 flex items-center justify-center text-slate-600 transition-colors cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
             </div>
-        </section>
 
-        <!-- التذييل -->
-        <footer class="glass-panel border-t border-gray-200 mt-12">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <!-- نموذج الإدخال -->
+            <form id="publishForm" onsubmit="handlePublishSubmit(event)" class="space-y-5">
+                <input type="hidden" id="editItemId" value="">
+
+                <!-- اختيار النوع (مسلسل تركي / فيلم عالمي) -->
                 <div>
-                    <span class="text-xl font-black text-[#8B0000]">كرتونيا</span>
-                    <p class="text-xs text-gray-600">منصتك العربية لأفلام الكرتون والأنيميشن</p>
+                    <label class="block text-xs font-extrabold text-slate-800 mb-2">نوع العمل المراد نشره</label>
+                    <div class="grid grid-cols-2 gap-3">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mediaType" value="turkish" checked onchange="toggleMediaTypeFields()" class="peer hidden">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white/80 peer-checked:border-yellow-400 peer-checked:bg-yellow-50 flex items-center justify-center gap-2 font-black text-xs sm:text-sm text-slate-700 peer-checked:text-slate-950 transition-all">
+                                <i data-lucide="tv-2" class="w-5 h-5 text-amber-500"></i>
+                                <span>مسلسل تركي (حلقات)</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="mediaType" value="movies" onchange="toggleMediaTypeFields()" class="peer hidden">
+                            <div class="p-3.5 rounded-2xl border-2 border-slate-200 bg-white/80 peer-checked:border-yellow-400 peer-checked:bg-yellow-50 flex items-center justify-center gap-2 font-black text-xs sm:text-sm text-slate-700 peer-checked:text-slate-950 transition-all">
+                                <i data-lucide="clapperboard" class="w-5 h-5 text-amber-500"></i>
+                                <span>فيلم عالمي</span>
+                            </div>
+                        </label>
+                    </div>
                 </div>
-                <div class="flex flex-wrap justify-center gap-4 text-sm font-bold text-[#111111]">
-                    <button type="button" data-view="home" class="hover:text-[#8B0000] cursor-pointer">الرئيسية</button>
-                    <button type="button" data-view="help" class="hover:text-[#8B0000] cursor-pointer">المساعدة</button>
-                    <button type="button" data-view="contact" class="hover:text-[#8B0000] cursor-pointer">الاتصال بنا</button>
-                    <button type="button" id="restoreMoviesBtn" class="hover:text-[#8B0000] text-gray-500 cursor-pointer">استعادة القائمة</button>
-                </div>
-            </div>
-        </footer>
-    </div>
 
-    <!-- نافذة نشر فيلم جديد -->
-    <div id="publishModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/55 p-4 overflow-y-auto">
-        <div class="glass-panel bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden my-8">
-            <div class="flex items-center justify-between px-6 py-4 bg-gray-50 border-b border-gray-200">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-[#8B0000] text-white flex items-center justify-center">
-                        <i class="fa-solid fa-cloud-arrow-up"></i>
-                    </span>
-                    <h3 class="text-xl font-black text-[#8B0000]">نشر فيلم كرتون جديد</h3>
-                </div>
-                <button type="button" id="closePublishModalBtn" class="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 text-[#111111] flex items-center justify-center transition cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <form id="publishForm" class="p-6 space-y-4">
+                <!-- العنوان والتصنيف -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">عنوان الفيلم <span class="text-[#8B0000]">*</span></label>
-                        <input type="text" id="movieTitle" required placeholder="مثال: البحث عن نيمو"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">اسم المسلسل أو الفيلم *</label>
+                        <input type="text" id="inputTitle" required placeholder="مثال: طائر الرفراف / المؤسس عثمان" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm font-bold">
                     </div>
-
                     <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">التصنيف <span class="text-[#8B0000]">*</span></label>
-                        <select id="movieCategory" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold bg-white">
-                            <option value="مغامرات">مغامرات</option>
-                            <option value="كوميديا">كوميديا</option>
-                            <option value="خيال">خيال</option>
-                            <option value="عائلي">عائلي</option>
-                        </select>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">التصنيف (النوع) *</label>
+                        <input type="text" id="inputGenre" required placeholder="مثال: دراما، رومانسي، أكشن" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm font-bold">
                     </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <!-- السنة والتقييم والتمييز -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
                     <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">سنة الإنتاج</label>
-                        <input type="number" id="movieYear" value="2025" min="1950" max="2030" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">سنة الإنتاج</label>
+                        <input type="number" id="inputYear" value="2026" min="1950" max="2035" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
                     </div>
-
                     <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">التقييم (من 10)</label>
-                        <input type="number" id="movieRating" value="8.8" step="0.1" min="1" max="10" required
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold">
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">التقييم (من 10)</label>
+                        <input type="number" id="inputRating" value="9.0" step="0.1" min="1" max="10" class="glass-input w-full px-3.5 py-2.5 rounded-xl text-sm font-bold">
                     </div>
-
-                    <div>
-                        <label class="block text-sm font-bold text-[#111111] mb-1.5">النسخة</label>
-                        <select id="movieLanguage"
-                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] font-semibold bg-white">
-                            <option value="مدبلج">مدبلج للعربية</option>
-                            <option value="مترجم">مترجم للعربية</option>
-                            <option value="مسلسلات">مسلسل كرتون</option>
-                        </select>
+                    <div class="col-span-2 sm:col-span-1 flex items-end">
+                        <label class="w-full flex items-center gap-2 p-2.5 rounded-xl bg-yellow-50 border border-yellow-300 cursor-pointer">
+                            <input type="checkbox" id="inputFeatured" class="w-4 h-4 accent-yellow-500 rounded">
+                            <span class="text-xs font-extrabold text-slate-900">تثبيت في الواجهة الرئيسية</span>
+                        </label>
                     </div>
                 </div>
 
+                <!-- اختيار صورة البوستر من الهاتف مباشرة -->
+                <div class="bg-slate-50/90 p-4 rounded-2xl border border-slate-200/80 flex flex-col sm:flex-row items-center gap-4">
+                    <img id="posterPreviewImg" src="https://placehold.co/300x420/facc15/0f172a?text=Vie+Tv" alt="معاينة البوستر" class="w-24 h-32 object-cover rounded-2xl shadow-md border-2 border-white shrink-0">
+                    
+                    <div class="flex-1 w-full space-y-2.5 text-center sm:text-right">
+                        <label class="block text-xs font-extrabold text-slate-800">صورة البوستر (غلاف المسلسل أو الفيلم)</label>
+                        <p class="text-[11px] text-slate-500">اختر صورة الغلاف من استوديو الهاتف وسيتم ضغطها وحفظها تلقائياً.</p>
+                        
+                        <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2 pt-1">
+                            <label class="inline-flex items-center gap-2 bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-sm cursor-pointer transition-all active:scale-95">
+                                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                                <span>اختيار صورة من الهاتف</span>
+                                <input type="file" id="posterFileInput" accept="image/*" onchange="handlePosterFileSelect(event)" class="hidden">
+                            </label>
+                            <span id="posterStatusText" class="text-[11px] font-bold text-slate-500">لم يتم اختيار صورة بعد</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- القصة / الوصف -->
                 <div>
-                    <label class="block text-sm font-bold text-[#111111] mb-1.5">رابط الفيديو (YouTube أو رابط فيديو مباشر)</label>
-                    <input type="url" id="movieVideo" placeholder="https://www.youtube.com/watch?v=... أو رابط .mp4"
-                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm" dir="ltr">
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">قصة المسلسل أو الفيلم</label>
+                    <textarea id="inputDescription" rows="2" placeholder="اكتب وصفاً مختصراً لأحداث العمل..." class="glass-input w-full px-4 py-2.5 rounded-xl text-sm font-medium"></textarea>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-bold text-[#111111] mb-1.5">رابط صورة البوستر (أو اختر بوستر جاهز)</label>
-                    <input type="url" id="moviePoster" placeholder="https://example.com/poster.jpg"
-                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm" dir="ltr">
+                <!-- =========================================================
+                     قسم رفع الفيلم من الهاتف (يظهر للأفلام العالمية فقط)
+                ========================================================== -->
+                <div id="movieStreamSection" class="hidden bg-yellow-50/80 p-4 rounded-2xl border-2 border-yellow-300/80 space-y-3">
+                    <label class="block text-xs font-black text-slate-900 flex items-center gap-1.5">
+                        <i data-lucide="film" class="w-4 h-4 text-amber-600"></i>
+                        <span>ملف الفيديو للفيلم (اختر الفيلم من هاتفك) *</span>
+                    </label>
 
-                    <div class="mt-2 flex items-center gap-2 overflow-x-auto pb-1">
-                        <button type="button" data-preset="https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">مغامرة فضائية</button>
-                        <button type="button" data-preset="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">عالم السحر والخيال</button>
-                        <button type="button" data-preset="https://images.unsplash.com/photo-1578632767115-351597cf2477?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">أبطال الأنمي</button>
-                        <button type="button" data-preset="https://images.unsplash.com/photo-1618336753974-aae8e04506aa?auto=format&fit=crop&w=600&q=80" class="preset-poster-btn shrink-0 text-xs bg-gray-100 hover:bg-[#8B0000] hover:text-white px-3 py-1.5 rounded-lg font-bold transition cursor-pointer">غابة الأسرار</button>
+                    <!-- زر اختيار الفيديو من الهاتف -->
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <label class="flex items-center justify-center gap-2 bg-gradient-to-l from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md cursor-pointer transition-all active:scale-95">
+                            <i data-lucide="smartphone" class="w-5 h-5"></i>
+                            <span>اختيار فيديو الفيلم من الهاتف</span>
+                            <input type="file" id="movieFileInput" accept="video/*" onchange="handleMovieFileSelect(event)" class="hidden">
+                        </label>
+                        
+                        <div id="movieFileStatus" class="flex-1 bg-white/90 px-3.5 py-2.5 rounded-xl border border-yellow-200 text-xs font-bold text-slate-600 flex items-center gap-2 truncate">
+                            <i data-lucide="file-video" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                            <span class="truncate">لم يتم اختيار ملف فيديو بعد</span>
+                        </div>
+                    </div>
+
+                    <!-- خيار بديل: رابط مباشر -->
+                    <details class="pt-1">
+                        <summary class="text-[11px] font-bold text-amber-800 cursor-pointer hover:underline">أو أدخل رابط فيديو خارجي (اختياري)</summary>
+                        <input type="url" id="inputMovieUrl" placeholder="https://example.com/movie.mp4" class="glass-input w-full px-3.5 py-2 rounded-xl text-xs font-medium text-left mt-2" dir="ltr">
+                    </details>
+                </div>
+
+                <!-- =========================================================
+                     قسم إدارة الحلقات للمسلسلات التركية (رفع كل حلقة من الهاتف)
+                ========================================================== -->
+                <div id="seriesEpisodesSection" class="bg-yellow-50/80 p-4 rounded-2xl border-2 border-yellow-300/80 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <label class="text-xs sm:text-sm font-black text-slate-900 flex items-center gap-1.5">
+                                <i data-lucide="layers" class="w-4 h-4 text-amber-600"></i>
+                                <span>حلقات المسلسل (اختر كل حلقة من هاتفك)</span>
+                            </label>
+                            <p class="text-[11px] text-slate-500 mt-0.5">اضغط على زر "اختيار فيديو الحلقة" لكل حلقة لرفعها من الهاتف مباشرة</p>
+                        </div>
+                        <button type="button" onclick="addEpisodeRow()" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-yellow-400 text-xs font-extrabold px-3.5 py-2 rounded-xl shadow-sm transition-all cursor-pointer active:scale-95">
+                            <i data-lucide="plus" class="w-4 h-4"></i>
+                            <span>+ إضافة حلقة</span>
+                        </button>
+                    </div>
+                    
+                    <div id="episodesContainer" class="space-y-3 max-h-72 overflow-y-auto pr-1">
+                        <!-- صفوف الحلقات تضاف هنا ديناميكياً -->
                     </div>
                 </div>
 
-                <div>
-                    <label class="block text-sm font-bold text-[#111111] mb-1.5">قصة الفيلم والوصف <span class="text-[#8B0000]">*</span></label>
-                    <textarea id="movieDescription" rows="3" required placeholder="اكتب نبذة مشوقة عن أحداث الفيلم..."
-                        class="w-full px-4 py-2.5 rounded-xl border border-gray-300 text-[#111111] text-sm"></textarea>
+                <!-- شريط التقدم أثناء الحفظ -->
+                <div id="savingProgressBox" class="hidden bg-yellow-100 border border-yellow-300 rounded-2xl p-3.5 flex items-center gap-3">
+                    <div class="w-5 h-5 border-2 border-slate-900 border-t-transparent rounded-full animate-spin shrink-0"></div>
+                    <span id="savingProgressText" class="text-xs font-extrabold text-slate-900">جاري حفظ الملفات في قاعدة بيانات الهاتف، يرجى الانتظار...</span>
                 </div>
 
-                <div class="flex items-center gap-2 bg-gray-50 p-3 rounded-xl border border-gray-200">
-                    <input type="checkbox" id="movieFeatured" checked class="w-4 h-4 accent-[#8B0000] rounded">
-                    <label for="movieFeatured" class="text-sm font-bold text-[#111111] cursor-pointer">إضافة الفيلم أيضاً إلى شريط الأفلام الرائجة في الأعلى</label>
-                </div>
-
-                <div class="flex items-center justify-end gap-3 pt-3 border-t border-gray-200">
-                    <button type="button" id="cancelPublishBtn" class="px-5 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-[#111111] font-bold text-sm transition cursor-pointer">
+                <!-- أزرار الحفظ والإلغاء -->
+                <div class="flex items-center justify-end gap-3 pt-4 border-t border-slate-200/80">
+                    <button type="button" onclick="closePublishModal()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
                         إلغاء
                     </button>
-                    <button type="submit" class="px-6 py-2.5 rounded-xl bg-[#8B0000] hover:bg-[#660000] text-white font-bold text-sm shadow-md transition flex items-center gap-2 cursor-pointer">
-                        <i class="fa-solid fa-check"></i> نشر الفيلم الآن
+                    <button type="submit" id="publishSubmitBtn" class="flex items-center gap-2 bg-gradient-to-l from-yellow-400 to-amber-500 hover:from-yellow-500 hover:to-amber-600 text-slate-950 font-black px-7 py-2.5 rounded-xl shadow-lg shadow-yellow-500/30 transition-all cursor-pointer">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span id="submitBtnText">نشر وحفظ على Vie Tv</span>
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- نافذة مشاهدة الفيلم -->
-    <div id="watchModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 p-4 overflow-y-auto">
-        <div class="glass-panel bg-white w-full max-w-3xl rounded-3xl shadow-2xl overflow-hidden my-8">
-            <div class="flex items-center justify-between px-6 py-4 bg-gray-50 border-b border-gray-200">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-8 h-8 rounded-lg bg-[#8B0000] text-white flex items-center justify-center">
-                        <i class="fa-solid fa-play"></i>
-                    </span>
-                    <h3 id="watchModalTitle" class="text-lg sm:text-xl font-black text-[#111111]">مشاهدة الفيلم</h3>
+    <!-- =====================================================================
+         نافذة مشغل الفيديو المتكامل (HTML5 Video Player + قائمة الحلقات)
+    ====================================================================== -->
+    <div id="playerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-2 sm:p-5 glass-modal-backdrop overflow-y-auto">
+        <div class="glass-panel bg-white/95 rounded-3xl max-w-6xl w-full max-h-[94vh] overflow-y-auto shadow-2xl border border-white p-4 sm:p-6 relative my-auto">
+            
+            <!-- شريط علوي للمشغل -->
+            <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-200/80">
+                <div class="flex items-center gap-2.5 overflow-hidden">
+                    <span id="playerBadge" class="px-3 py-1 rounded-xl bg-yellow-400 text-slate-950 text-xs font-black shrink-0">مسلسل تركي</span>
+                    <h3 id="playerTitle" class="text-base sm:text-xl font-black text-slate-900 truncate">عنوان العمل</h3>
                 </div>
-                <button type="button" id="closeWatchModalBtn" class="w-9 h-9 rounded-full bg-gray-200 hover:bg-gray-300 text-[#111111] flex items-center justify-center transition cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="playerEditBtn" class="px-3 py-2 rounded-xl bg-yellow-100 hover:bg-yellow-200 text-amber-900 text-xs font-extrabold flex items-center gap-1 transition-all cursor-pointer">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">تعديل / إضافة حلقات</span>
+                    </button>
+                    <button onclick="closePlayerModal()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-red-50 hover:text-red-600 flex items-center justify-center text-slate-700 transition-colors cursor-pointer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="p-5 sm:p-6 space-y-4">
-                <div id="videoPlayerContainer" class="w-full aspect-video rounded-2xl overflow-hidden bg-black flex items-center justify-center text-white"></div>
-                <p id="watchModalDesc" class="text-sm text-gray-700 leading-relaxed"></p>
+            <!-- تخطيط المشغل وقائمة الحلقات -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- شاشة الفيديو -->
+                <div id="videoStageWrapper" class="lg:col-span-2 space-y-4">
+                    <div class="relative w-full aspect-video bg-slate-950 rounded-2xl overflow-hidden shadow-xl border-2 border-yellow-400/60">
+                        <div id="videoPlayerContainer" class="w-full h-full flex items-center justify-center">
+                            <!-- مشغل الفيديو HTML5 -->
+                        </div>
+                    </div>
+
+                    <!-- شريط التحكم السريع بالسرعة ومعلومات الحلقة -->
+                    <div class="glass-panel rounded-2xl p-4 bg-white/85 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h4 id="currentEpisodeLabel" class="text-sm sm:text-base font-black text-amber-600">مشاهدة ممتعة</h4>
+                            
+                            <!-- أزرار سرعة التشغيل -->
+                            <div id="playbackSpeedControls" class="flex items-center gap-1 bg-slate-100 p-1 rounded-xl">
+                                <span class="text-[11px] font-bold text-slate-500 px-1.5">السرعة:</span>
+                                <button type="button" onclick="setVideoSpeed(1)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-extrabold bg-yellow-400 text-slate-950">1x</button>
+                                <button type="button" onclick="setVideoSpeed(1.25)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white">1.25x</button>
+                                <button type="button" onclick="setVideoSpeed(1.5)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white">1.5x</button>
+                                <button type="button" onclick="setVideoSpeed(2)" class="speed-btn px-2 py-0.5 rounded-lg text-xs font-bold text-slate-600 hover:bg-white">2x</button>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-600">
+                            <span class="flex items-center gap-1 bg-yellow-100 text-amber-800 px-2.5 py-1 rounded-lg">
+                                <i data-lucide="star" class="w-3.5 h-3.5 fill-amber-500 text-amber-500"></i>
+                                <span id="playerRating">9.0</span>
+                            </span>
+                            <span id="playerYear" class="bg-slate-100 px-2.5 py-1 rounded-lg">2026</span>
+                            <span id="playerGenre" class="bg-slate-100 px-2.5 py-1 rounded-lg">دراما</span>
+                        </div>
+                        <p id="playerDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- قائمة الحلقات (تظهر للمسلسلات التركية) -->
+                <div id="playerEpisodesSidebar" class="lg:col-span-1 glass-panel rounded-2xl p-4 bg-yellow-50/60 border border-yellow-200/80 flex flex-col max-h-[540px]">
+                    <div class="flex items-center justify-between pb-3 mb-3 border-b border-yellow-200/80">
+                        <h4 class="font-black text-slate-900 flex items-center gap-2 text-sm">
+                            <i data-lucide="list-video" class="w-4 h-4 text-amber-600"></i>
+                            <span>حلقات المسلسل</span>
+                        </h4>
+                        <span id="episodesCountLabel" class="text-xs font-black bg-yellow-400 text-slate-950 px-2.5 py-0.5 rounded-lg">0 حلقة</span>
+                    </div>
+                    
+                    <div id="playerEpisodesList" class="space-y-2 overflow-y-auto flex-1 pr-1">
+                        <!-- أزرار الحلقات -->
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>
 
-    <!-- إشعار منبثق -->
-    <div id="toastNotification" class="fixed bottom-6 left-6 z-50 hidden items-center gap-3 bg-[#111111] text-white px-5 py-3.5 rounded-xl shadow-2xl border-r-4 border-[#8B0000]">
-        <i class="fa-solid fa-circle-check text-[#8B0000] text-lg"></i>
-        <span id="toastMessage" class="text-sm font-bold">تمت العملية بنجاح!</span>
+    <!-- نافذة تأكيد الحذف المخصصة -->
+    <div id="deleteConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 glass-modal-backdrop">
+        <div class="glass-panel bg-white/95 rounded-3xl max-w-md w-full p-6 text-center shadow-2xl border border-white">
+            <div class="w-16 h-16 rounded-2xl bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                <i data-lucide="trash-2" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-black text-slate-900 mb-2">حذف العمل وملفاته نهائياً؟</h3>
+            <p id="deleteItemNameText" class="text-sm text-slate-500 mb-6">هل أنت متأكد من حذف هذا العمل من ذاكرة التطبيق؟</p>
+            <div class="flex items-center justify-center gap-3">
+                <button onclick="closeDeleteModal()" class="flex-1 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition-all cursor-pointer">
+                    تراجع
+                </button>
+                <button id="confirmDeleteBtn" class="flex-1 py-2.5 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold text-sm shadow-lg shadow-red-500/30 transition-all cursor-pointer">
+                    نعم، احذف نهائياً
+                </button>
+            </div>
+        </div>
     </div>
 
+    <!-- إشعار منبثق (Toast Notification) -->
+    <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- =====================================================================
+         المنطق البرمجي المتكامل لمنصة Vie Tv مع قاعدة بيانات IndexedDB
+    ====================================================================== -->
     <script>
-        (function () {
-            const STORAGE_KEY = 'cartoonia_movies_v2';
-            const FALLBACK_IMG = 'https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=85';
+        // إعدادات قاعدة بيانات المتصفح الكبيرة IndexedDB لحفظ الفيديوهات والصور محلياً بشكل دائم
+        const DB_NAME = 'VieTv_LocalMedia_DB';
+        const DB_VERSION = 1;
+        const STORE_MEDIA = 'media_items';
+        const STORE_FILES = 'video_blobs';
 
-            const defaultMovies = [
-                {
-                    id: 1,
-                    title: "الأسد الملك: رحلة العودة",
-                    category: "مغامرات",
-                    language: "مدبلج",
-                    year: 2024,
-                    rating: 9.4,
-                    featured: true,
-                    videoUrl: "https://www.youtube.com/watch?v=4lboe70f6m8",
-                    poster: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=800&q=85",
-                    backdrop: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?auto=format&fit=crop&w=1400&q=85",
-                    description: "في قلب السافانا الأفريقية، ينطلق الشبل الشجاع في مغامرة ملحمية لاستعادة مملكته المفقودة."
-                },
-                {
-                    id: 2,
-                    title: "مملكة الغيوم السحرية",
-                    category: "خيال",
-                    language: "مترجم",
-                    year: 2025,
-                    rating: 9.1,
-                    featured: true,
-                    videoUrl: "",
-                    poster: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=85",
-                    backdrop: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=85",
-                    description: "تكتشف فتاة صغيرة ممراً سرياً يقودها إلى مدينة معلقة فوق السحاب يسكنها حراس الرياح."
-                },
-                {
-                    id: 3,
-                    title: "أبطال المجرة الصغار",
-                    category: "كوميديا",
-                    language: "مدبلج",
-                    year: 2024,
-                    rating: 8.7,
-                    featured: true,
-                    videoUrl: "",
-                    poster: FALLBACK_IMG,
-                    backdrop: FALLBACK_IMG,
-                    description: "مجموعة من الأصدقاء المشاغبين يخوضون مواقف كوميدية بين الكواكب."
-                }
-            ];
+        let dbInstance = null;
+        let mediaList = [];
+        let currentFilter = 'all';
+        let currentSearchQuery = '';
+        let itemToDeleteId = null;
 
-            let movies = [];
-            let activeCategory = 'الكل';
-            let activeNavFilter = 'all';
-            let searchQuery = '';
-            let currentSlideIndex = 0;
+        // متغيرات مؤقتة أثناء النشر أو التعديل
+        let tempPosterBase64 = '';
+        let tempMovieBlob = null;
+        let tempMovieFileName = '';
+        let tempMovieFileSize = 0;
+        let existingMovieBlobId = null;
+        let activeObjectUrls = []; // لتنظيف الروابط المؤقتة من الذاكرة عند الإغلاق
 
-            function saveMovies() {
-                try {
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
-                } catch (e) {}
-            }
-
-            function loadMovies() {
-                try {
-                    const saved = localStorage.getItem(STORAGE_KEY);
-                    const parsed = saved ? JSON.parse(saved) : null;
-                    movies = Array.isArray(parsed) && parsed.length ? parsed : [...defaultMovies];
-                } catch (e) {
-                    movies = [...defaultMovies];
-                }
-            }
-
-            function showToast(msg) {
-                const toast = document.getElementById('toastNotification');
-                const text = document.getElementById('toastMessage');
-                if (!toast || !text) return;
-                text.textContent = msg;
-                toast.classList.remove('hidden');
-                toast.classList.add('flex');
-                clearTimeout(window.__toastTimer);
-                window.__toastTimer = setTimeout(() => {
-                    toast.classList.add('hidden');
-                    toast.classList.remove('flex');
-                }, 3000);
-            }
-
-            function getYoutubeEmbedUrl(url) {
-                if (!url) return null;
-                try {
-                    const parsed = new URL(url);
-                    if (parsed.hostname.includes('youtu.be')) {
-                        const id = parsed.pathname.replace('/', '').trim();
-                        return id ? 'https://www.youtube.com/embed/' + id : null;
-                    }
-                    if (parsed.hostname.includes('youtube.com')) {
-                        const v = parsed.searchParams.get('v');
-                        if (v) return 'https://www.youtube.com/embed/' + v;
-                        if (parsed.pathname.includes('/embed/')) return url;
-                    }
-                } catch (e) {}
-                return null;
-            }
-
-            function openWatchModal(movie) {
-                const modal = document.getElementById('watchModal');
-                const titleEl = document.getElementById('watchModalTitle');
-                const descEl = document.getElementById('watchModalDesc');
-                const playerBox = document.getElementById('videoPlayerContainer');
-                if (!modal || !playerBox) return;
-
-                if (titleEl) titleEl.textContent = movie.title;
-                if (descEl) descEl.textContent = movie.description || '';
-
-                const url = (movie.videoUrl || '').trim();
-                const ytEmbed = getYoutubeEmbedUrl(url);
-
-                if (ytEmbed) {
-                    playerBox.innerHTML = `<iframe src="${ytEmbed}" class="w-full h-full" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-                } else if (url) {
-                    playerBox.innerHTML = `<video src="${url}" controls autoplay class="w-full h-full object-contain bg-black"></video>`;
-                } else {
-                    playerBox.innerHTML = `
-                        <div class="text-center p-6 space-y-2">
-                            <i class="fa-solid fa-film text-4xl text-[#8B0000]"></i>
-                            <p class="font-bold text-sm">لم يتم إضافة رابط فيديو لهذا الفيلم بعد</p>
-                            <p class="text-xs text-gray-300">يمكنك إضافة رابط YouTube أو فيديو مباشر عند نشر فيلم جديد</p>
-                        </div>
-                    `;
-                }
-
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            function closeWatchModal() {
-                const modal = document.getElementById('watchModal');
-                const playerBox = document.getElementById('videoPlayerContainer');
-                if (playerBox) playerBox.innerHTML = '';
-                if (!modal) return;
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            function openPublishModal() {
-                const modal = document.getElementById('publishModal');
-                if (!modal) return;
-                modal.classList.remove('hidden');
-                modal.classList.add('flex');
-            }
-
-            function closePublishModal() {
-                const modal = document.getElementById('publishModal');
-                if (!modal) return;
-                modal.classList.add('hidden');
-                modal.classList.remove('flex');
-            }
-
-            function toggleSidebar(forceClose) {
-                const sidebar = document.getElementById('mainSidebar');
-                const backdrop = document.getElementById('sidebarBackdrop');
-                if (!sidebar || !backdrop) return;
-                if (forceClose) {
-                    sidebar.classList.add('translate-x-full');
-                    backdrop.classList.add('hidden');
-                    return;
-                }
-                sidebar.classList.toggle('translate-x-full');
-                backdrop.classList.toggle('hidden');
-            }
-
-            function switchView(viewName) {
-                document.querySelectorAll('.page-view').forEach(v => v.classList.add('hidden'));
-                const target = document.getElementById('view-' + viewName);
-                if (target) target.classList.remove('hidden');
-                if (window.innerWidth < 1024) toggleSidebar(true);
-            }
-
-            function renderSlider() {
-                const container = document.getElementById('heroSlidesContainer');
-                const indicators = document.getElementById('heroIndicators');
-                if (!container) return;
-
-                const featured = movies.filter(m => m.featured);
-                const slides = featured.length ? featured : movies;
-                if (!slides.length) {
-                    container.innerHTML = '';
-                    return;
-                }
-                if (currentSlideIndex >= slides.length) currentSlideIndex = 0;
-
-                container.innerHTML = slides.map((m, idx) => `
-                    <div class="hero-slide absolute inset-0 w-full h-full ${idx === currentSlideIndex ? 'opacity-100 z-10' : 'opacity-0 z-0 pointer-events-none'}">
-                        <img src="${m.backdrop || m.poster || FALLBACK_IMG}" alt="${m.title}" class="w-full h-full object-cover">
-                        <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent flex flex-col justify-end p-6 sm:p-10 text-white">
-                            <div class="max-w-2xl space-y-2">
-                                <div class="flex items-center gap-2 text-xs font-bold">
-                                    <span class="bg-[#8B0000] px-3 py-1 rounded-full">${m.category}</span>
-                                    <span class="bg-white/20 px-3 py-1 rounded-full">${m.language}</span>
-                                    <span class="bg-amber-500 text-black px-2.5 py-1 rounded-full"><i class="fa-solid fa-star ml-1"></i>${m.rating}</span>
-                                </div>
-                                <h3 class="text-2xl sm:text-4xl font-black">${m.title}</h3>
-                                <p class="text-xs sm:text-sm text-gray-200 line-clamp-2">${m.description}</p>
-                                <button type="button" data-watch-id="${m.id}" class="watch-trigger mt-2 inline-flex items-center gap-2 bg-[#8B0000] hover:bg-[#660000] text-white text-xs sm:text-sm font-bold px-4 py-2 rounded-xl transition cursor-pointer">
-                                    <i class="fa-solid fa-play"></i> مشاهدة الآن
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                `).join('');
-
-                container.querySelectorAll('.watch-trigger').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = Number(btn.getAttribute('data-watch-id'));
-                        const found = movies.find(item => item.id === id);
-                        if (found) openWatchModal(found);
-                    });
-                });
-
-                if (indicators) {
-                    indicators.innerHTML = slides.map((_, idx) => `
-                        <button type="button" data-slide="${idx}" class="slide-dot h-2.5 rounded-full transition cursor-pointer ${idx === currentSlideIndex ? 'bg-[#8B0000] w-6' : 'bg-gray-400 w-2.5'}"></button>
-                    `).join('');
-
-                    indicators.querySelectorAll('.slide-dot').forEach(dot => {
-                        dot.addEventListener('click', () => {
-                            currentSlideIndex = parseInt(dot.getAttribute('data-slide'), 10) || 0;
-                            renderSlider();
-                        });
-                    });
-                }
-            }
-
-            function nextSlide() {
-                const featured = movies.filter(m => m.featured);
-                const slides = featured.length ? featured : movies;
-                if (!slides.length) return;
-                currentSlideIndex = (currentSlideIndex + 1) % slides.length;
-                renderSlider();
-            }
-
-            function prevSlide() {
-                const featured = movies.filter(m => m.featured);
-                const slides = featured.length ? featured : movies;
-                if (!slides.length) return;
-                currentSlideIndex = (currentSlideIndex - 1 + slides.length) % slides.length;
-                renderSlider();
-            }
-
-            function renderMoviesGrid() {
-                const grid = document.getElementById('moviesGrid');
-                const emptyState = document.getElementById('emptyState');
-                const label = document.getElementById('moviesCountLabel');
-                if (!grid) return;
-
-                const filtered = movies.filter(m => {
-                    const catOk = activeCategory === 'الكل' || m.category === activeCategory;
-                    const navOk = activeNavFilter === 'all' || (activeNavFilter === 'top' ? m.rating >= 9 : m.language === activeNavFilter);
-                    const q = searchQuery.trim().toLowerCase();
-                    const qOk = !q || m.title.toLowerCase().includes(q) || m.category.toLowerCase().includes(q);
-                    return catOk && navOk && qOk;
-                });
-
-                if (label) label.textContent = 'عدد الأفلام المعروضة: ' + filtered.length;
-
-                if (!filtered.length) {
-                    grid.innerHTML = '';
-                    if (emptyState) emptyState.classList.remove('hidden');
-                    return;
-                }
-
-                if (emptyState) emptyState.classList.add('hidden');
-                grid.innerHTML = filtered.map(m => `
-                    <article class="glass-card rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
-                        <div class="relative aspect-[2/3] overflow-hidden bg-gray-100">
-                            <img src="${m.poster || FALLBACK_IMG}" alt="${m.title}" class="w-full h-full object-cover">
-                            <span class="absolute top-2.5 right-2.5 bg-[#8B0000] text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-lg">${m.language}</span>
-                            <span class="absolute top-2.5 left-2.5 bg-black/75 text-amber-400 text-xs font-bold px-2 py-0.5 rounded-lg"><i class="fa-solid fa-star ml-1"></i>${m.rating}</span>
-                        </div>
-                        <div class="p-3.5 flex-1 flex flex-col justify-between gap-2">
-                            <div>
-                                <span class="text-[11px] font-bold text-[#8B0000]">${m.category} • ${m.year}</span>
-                                <h3 class="font-extrabold text-sm text-[#111111] mt-0.5 line-clamp-1">${m.title}</h3>
-                                <p class="text-xs text-gray-500 mt-1 line-clamp-2">${m.description}</p>
-                            </div>
-                            <button type="button" data-watch-id="${m.id}" class="watch-trigger w-full bg-[#8B0000] hover:bg-[#660000] text-white text-xs font-bold py-2 rounded-xl transition flex items-center justify-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid fa-play"></i>
-                                <span>مشاهدة الفيلم</span>
-                            </button>
-                        </div>
-                    </article>
-                `).join('');
-
-                grid.querySelectorAll('.watch-trigger').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const id = Number(btn.getAttribute('data-watch-id'));
-                        const found = movies.find(item => item.id === id);
-                        if (found) openWatchModal(found);
-                    });
-                });
-            }
-
-            function renderAll() {
-                renderSlider();
-                renderMoviesGrid();
-            }
-
-            document.addEventListener('DOMContentLoaded', function () {
-                loadMovies();
+        // تهيئة التطبيق عند التحميل
+        document.addEventListener('DOMContentLoaded', async () => {
+            try {
+                await initIndexedDB();
+                await loadAllMediaFromDB();
                 renderAll();
-                setInterval(nextSlide, 5000);
+            } catch (err) {
+                console.error('فشل تهيئة قاعدة البيانات:', err);
+                showToast('حدث خطأ في تهيئة ذاكرة التخزين المحلية.', 'error');
+            }
+            lucide.createIcons();
+        });
 
-                document.querySelectorAll('[data-open-publish]').forEach(btn => {
-                    btn.addEventListener('click', openPublishModal);
+        // =====================================================================
+        // 1. إدارة قاعدة البيانات الكبيرة IndexedDB (لتخزين الفيديوهات كـ Blob)
+        // =====================================================================
+        function initIndexedDB() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(DB_NAME, DB_VERSION);
+
+                request.onupgradeneeded = (event) => {
+                    const db = event.target.result;
+                    if (!db.objectStoreNames.contains(STORE_MEDIA)) {
+                        db.createObjectStore(STORE_MEDIA, { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains(STORE_FILES)) {
+                        db.createObjectStore(STORE_FILES, { keyPath: 'blobId' });
+                    }
+                };
+
+                request.onsuccess = (event) => {
+                    dbInstance = event.target.result;
+                    resolve(dbInstance);
+                };
+
+                request.onerror = (event) => {
+                    reject(event.target.error);
+                };
+            });
+        }
+
+        // جلب جميع الأعمال المنشورة من IndexedDB
+        function loadAllMediaFromDB() {
+            return new Promise((resolve, reject) => {
+                const tx = dbInstance.transaction(STORE_MEDIA, 'readonly');
+                const store = tx.objectStore(STORE_MEDIA);
+                const req = store.getAll();
+
+                req.onsuccess = () => {
+                    // ترتيب حسب الأحدث نشراً
+                    mediaList = (req.result || []).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    resolve(mediaList);
+                };
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // حفظ أو تحديث سجل عمل في IndexedDB
+        function saveMediaRecordToDB(record) {
+            return new Promise((resolve, reject) => {
+                const tx = dbInstance.transaction(STORE_MEDIA, 'readwrite');
+                const store = tx.objectStore(STORE_MEDIA);
+                const req = store.put(record);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // حفظ ملف فيديو (Blob) في IndexedDB
+        function saveVideoBlobToDB(blobId, fileBlob, fileName, fileSize) {
+            return new Promise((resolve, reject) => {
+                const tx = dbInstance.transaction(STORE_FILES, 'readwrite');
+                const store = tx.objectStore(STORE_FILES);
+                const req = store.put({
+                    blobId,
+                    blob: fileBlob,
+                    fileName,
+                    fileSize
                 });
+                req.onsuccess = () => resolve(blobId);
+                req.onerror = () => reject(req.error);
+            });
+        }
 
-                document.getElementById('closePublishModalBtn')?.addEventListener('click', closePublishModal);
-                document.getElementById('cancelPublishBtn')?.addEventListener('click', closePublishModal);
-                document.getElementById('closeWatchModalBtn')?.addEventListener('click', closeWatchModal);
-                document.getElementById('openSidebarBtn')?.addEventListener('click', () => toggleSidebar(false));
-                document.getElementById('closeSidebarBtn')?.addEventListener('click', () => toggleSidebar(true));
-                document.getElementById('sidebarBackdrop')?.addEventListener('click', () => toggleSidebar(true));
-                document.getElementById('nextSlideBtn')?.addEventListener('click', nextSlide);
-                document.getElementById('prevSlideBtn')?.addEventListener('click', prevSlide);
+        // استرجاع ملف فيديو (Blob) من IndexedDB لتشغيله
+        function getVideoBlobFromDB(blobId) {
+            return new Promise((resolve, reject) => {
+                const tx = dbInstance.transaction(STORE_FILES, 'readonly');
+                const store = tx.objectStore(STORE_FILES);
+                const req = store.get(blobId);
+                req.onsuccess = () => resolve(req.result || null);
+                req.onerror = () => reject(req.error);
+            });
+        }
 
-                document.getElementById('brandHomeBtn')?.addEventListener('click', () => {
-                    activeCategory = 'الكل';
-                    activeNavFilter = 'all';
-                    switchView('home');
-                    renderAll();
+        // حذف ملف فيديو من IndexedDB
+        function deleteVideoBlobFromDB(blobId) {
+            return new Promise((resolve) => {
+                if (!blobId) return resolve();
+                const tx = dbInstance.transaction(STORE_FILES, 'readwrite');
+                const store = tx.objectStore(STORE_FILES);
+                const req = store.delete(blobId);
+                req.onsuccess = () => resolve();
+                req.onerror = () => resolve();
+            });
+        }
+
+        // حذف عمل بالكامل مع ملفاته من IndexedDB
+        async function deleteMediaCompletelyFromDB(item) {
+            if (item.movieBlobId) {
+                await deleteVideoBlobFromDB(item.movieBlobId);
+            }
+            if (item.episodes && Array.isArray(item.episodes)) {
+                for (const ep of item.episodes) {
+                    if (ep.blobId) {
+                        await deleteVideoBlobFromDB(ep.blobId);
+                    }
+                }
+            }
+            return new Promise((resolve, reject) => {
+                const tx = dbInstance.transaction(STORE_MEDIA, 'readwrite');
+                const store = tx.objectStore(STORE_MEDIA);
+                const req = store.delete(item.id);
+                req.onsuccess = () => resolve();
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        // =====================================================================
+        // 2. معالجة رفع البوستر وضغطه عبر Canvas إلى Base64 دائم
+        // =====================================================================
+        function handlePosterFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const statusEl = document.getElementById('posterStatusText');
+            statusEl.textContent = 'جاري معالجة الصورة...';
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // ضغط الصورة بأبعاد مثالية للبوستر (عرض أقصى 600px) للحفاظ على السرعة والمساحة
+                    const canvas = document.createElement('canvas');
+                    const maxWidth = 600;
+                    const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+                    canvas.width = Math.round(img.width * scale);
+                    canvas.height = Math.round(img.height * scale);
+
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+
+                    tempPosterBase64 = canvas.toDataURL('image/jpeg', 0.82);
+                    document.getElementById('posterPreviewImg').src = tempPosterBase64;
+                    statusEl.innerHTML = `<span class="text-emerald-600">✓ تم اختيار: ${escapeHTML(file.name)}</span>`;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // =====================================================================
+        // 3. معالجة اختيار فيديو الفيلم أو الحلقة من الهاتف مباشرة
+        // =====================================================================
+        function handleMovieFileSelect(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            tempMovieBlob = file;
+            tempMovieFileName = file.name;
+            tempMovieFileSize = file.size;
+
+            const statusBox = document.getElementById('movieFileStatus');
+            statusBox.innerHTML = `
+                <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                <span class="text-emerald-700 font-extrabold truncate">${escapeHTML(file.name)} (${formatBytes(file.size)})</span>
+            `;
+            lucide.createIcons();
+        }
+
+        // إضافة صف حلقة جديدة في نافذة النشر
+        function addEpisodeRow(epData = null) {
+            const container = document.getElementById('episodesContainer');
+            const nextNum = container.children.length + 1;
+            const epTitle = epData ? epData.title : `الحلقة ${nextNum}`;
+            const existingBlobId = epData ? (epData.blobId || '') : '';
+            const existingFileName = epData ? (epData.fileName || '') : '';
+            const existingFileSize = epData ? (epData.fileSize || 0) : 0;
+            const existingUrl = epData ? (epData.url || '') : '';
+
+            const row = document.createElement('div');
+            row.className = 'episode-row bg-white/95 p-3 rounded-2xl border border-yellow-200 shadow-sm space-y-2.5';
+            row.dataset.existingBlobId = existingBlobId;
+            row.dataset.existingFileName = existingFileName;
+            row.dataset.existingFileSize = existingFileSize;
+
+            const statusBadge = existingBlobId 
+                ? `<span class="text-emerald-700 font-extrabold flex items-center gap-1 truncate"><i data-lucide="check-circle" class="w-3.5 h-3.5 shrink-0"></i> محفوظ: ${escapeHTML(existingFileName)} (${formatBytes(existingFileSize)})</span>`
+                : (existingUrl 
+                    ? `<span class="text-amber-700 font-bold truncate">رابط خارجي مرفق</span>` 
+                    : `<span class="text-slate-400">لم يتم اختيار فيديو الحلقة من الهاتف بعد</span>`);
+
+            row.innerHTML = `
+                <div class="flex items-center gap-2">
+                    <span class="ep-index w-7 h-7 rounded-lg bg-yellow-400 text-slate-950 font-black text-xs flex items-center justify-center shrink-0">${nextNum}</span>
+                    <input type="text" class="ep-title glass-input flex-1 px-3 py-1.5 rounded-xl text-xs font-extrabold" value="${escapeHTML(epTitle)}" placeholder="عنوان أو رقم الحلقة" required>
+                    <button type="button" onclick="removeEpisodeRow(this)" class="p-1.5 rounded-xl text-slate-400 hover:text-red-600 hover:bg-red-50 transition-colors cursor-pointer" title="حذف الحلقة">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                    <label class="inline-flex items-center justify-center gap-1.5 bg-yellow-400 hover:bg-yellow-500 text-slate-950 font-extrabold text-xs px-3.5 py-2 rounded-xl shadow-sm cursor-pointer transition-all active:scale-95 shrink-0">
+                        <i data-lucide="smartphone" class="w-4 h-4"></i>
+                        <span>اختيار فيديو الحلقة من الهاتف</span>
+                        <input type="file" accept="video/*" onchange="handleEpisodeFileChange(this)" class="ep-file-input hidden">
+                    </label>
+                    <div class="ep-file-status flex-1 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200/80 text-[11px] font-bold flex items-center overflow-hidden">
+                        ${statusBadge}
+                    </div>
+                </div>
+
+                <details class="pt-0.5">
+                    <summary class="text-[10px] font-bold text-slate-400 cursor-pointer hover:text-amber-700">أو إدخال رابط خارجي للحلقة (اختياري)</summary>
+                    <input type="url" class="ep-url glass-input w-full px-3 py-1.5 rounded-lg text-xs font-medium text-left mt-1.5" dir="ltr" value="${escapeHTML(existingUrl)}" placeholder="https://...">
+                </details>
+            `;
+
+            container.appendChild(row);
+            lucide.createIcons();
+        }
+
+        function handleEpisodeFileChange(inputEl) {
+            const file = inputEl.files[0];
+            if (!file) return;
+
+            const row = inputEl.closest('.episode-row');
+            // تخزين الكائن File مباشرة كخاصية على العنصر لرفعه عند الضغط على حفظ
+            row._selectedFile = file;
+
+            const statusDiv = row.querySelector('.ep-file-status');
+            statusDiv.innerHTML = `
+                <span class="text-emerald-700 font-extrabold flex items-center gap-1 truncate">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5 shrink-0"></i>
+                    تم اختيار: ${escapeHTML(file.name)} (${formatBytes(file.size)})
+                </span>
+            `;
+            lucide.createIcons();
+        }
+
+        function removeEpisodeRow(btn) {
+            const container = document.getElementById('episodesContainer');
+            if (container.children.length > 1) {
+                btn.closest('.episode-row').remove();
+                // إعادة ترقيم الحلقات بصرياً
+                Array.from(container.children).forEach((row, idx) => {
+                    const badge = row.querySelector('.ep-index');
+                    if (badge) badge.textContent = idx + 1;
                 });
+            } else {
+                showToast('يجب أن يحتوي المسلسل على حلقة واحدة على الأقل.', 'warning');
+            }
+        }
 
-                document.getElementById('mobileBrandHomeBtn')?.addEventListener('click', () => {
-                    activeCategory = 'الكل';
-                    activeNavFilter = 'all';
-                    switchView('home');
-                    renderAll();
-                });
+        // =====================================================================
+        // 4. فتح وإغلاق وحفظ نموذج النشر والتعديل
+        // =====================================================================
+        function openPublishModal() {
+            document.getElementById('publishForm').reset();
+            document.getElementById('editItemId').value = '';
+            document.getElementById('modalTitle').textContent = 'نشر عمل جديد من الهاتف';
+            document.getElementById('submitBtnText').textContent = 'نشر وحفظ على Vie Tv';
+            document.getElementById('posterPreviewImg').src = 'https://placehold.co/300x420/facc15/0f172a?text=Vie+Tv';
+            document.getElementById('posterStatusText').textContent = 'لم يتم اختيار صورة بعد';
 
-                document.querySelectorAll('[data-view]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        const v = btn.getAttribute('data-view');
-                        if (v) switchView(v);
-                    });
-                });
+            tempPosterBase64 = '';
+            tempMovieBlob = null;
+            tempMovieFileName = '';
+            tempMovieFileSize = 0;
+            existingMovieBlobId = null;
 
-                document.querySelectorAll('[data-nav]').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        activeNavFilter = btn.getAttribute('data-nav') || 'all';
-                        switchView('home');
-                        renderMoviesGrid();
-                    });
-                });
+            document.getElementById('movieFileStatus').innerHTML = `
+                <i data-lucide="file-video" class="w-4 h-4 text-slate-400 shrink-0"></i>
+                <span class="truncate">لم يتم اختيار ملف فيديو بعد</span>
+            `;
 
-                document.querySelectorAll('.cat-btn').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        activeCategory = btn.getAttribute('data-category') || 'الكل';
-                        document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('bg-[#8B0000]', 'text-white', 'active'));
-                        btn.classList.add('bg-[#8B0000]', 'text-white', 'active');
-                        renderMoviesGrid();
-                    });
-                });
+            document.querySelector('input[name="mediaType"][value="turkish"]').checked = true;
+            toggleMediaTypeFields();
 
-                document.getElementById('searchInput')?.addEventListener('input', (e) => {
-                    searchQuery = e.target.value || '';
-                    switchView('home');
-                    renderMoviesGrid();
-                });
+            const epContainer = document.getElementById('episodesContainer');
+            epContainer.innerHTML = '';
+            addEpisodeRow();
 
-                d
+            const modal = document.getElementById('publishModal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function openEditModal(id) {
+            const item = mediaList.find(m => m.id === id);
+            if (!item) return;
+
+            closePlayerModal();
+
+            document.getElementById('editItemId').value = item.id;
+            document.getElementById('modalTitle').textContent = `تعديل وإضافة حلقات: ${item.
